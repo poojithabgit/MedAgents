@@ -1,0 +1,80 @@
+# MedAgents Fever Knowledge Base — Must-Not-Miss Condition Record
+condition_id: cond-severe-malaria
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: true
+must_not_miss_escalation_ref: mnm-severe-malaria
+source_ids: [SRC-WHO-MAL-2023, SRC-LI-2017, SRC-AGARWAL-2020]
+linked_lr_ids: [lr-0002, lr-0003, lr-0004]
+
+condition_identification:
+  condition_name: "Severe malaria"
+  standard_terminology:
+    snomed_ct: "16532000"
+    snomed_display: "Severe malaria (disorder)"
+  definition: "Presence of Plasmodium falciparum (or severe P. vivax/knowlesi) asexual parasitemia with one or more WHO severe clinical or laboratory manifestations in the absence of an identified alternative cause."
+  classification: "MUST-NOT-MISS parasitic emergency"
+  icd10_code: "B50.0 (P. falciparum malaria with cerebral complications) / B50.8"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever"
+  adult_population_applicability: "Yes (WHO defines adult-specific severe thresholds such as Hb < 7 g/dL, GCS < 11, Cr > 3 mg/dL)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Fever with severe prostration, confusion, or drowsiness"
+    - "Breathlessness, dark/black urine, reduced urine output"
+  important_clinical_signs:
+    - "Impaired consciousness (GCS < 11 in adults) or > 2 convulsions in 24h"
+    - "Deep acidotic breathing (Kussmaul respiration) or pulmonary edema"
+    - "Shock (SBP < 70-80 mmHg with cold extremities)"
+    - "Clinical jaundice + spontaneous mucosal/GI bleeding"
+    - "Macroscopic hemoglobinuria"
+  fever_pattern_and_duration: "Any acute febrile duration; deterioration can be sudden in non-immune adults."
+  disease_progression: "Cerebral malaria, refractory shock, pulmonary edema/ARDS, severe lactic acidosis, AKI, and death."
+  risk_factors:
+    - "Delayed diagnosis, P. falciparum infection, pregnancy, non-immune status, high parasite density"
+  exposures: "Malaria-endemic zones in India (tribal/forested belts, coastal/urban pockets)"
+  india_epidemiology: "Both severe P. falciparum and severe P. vivax syndromes occur in Indian tertiary EDs."
+
+laboratory_investigations:
+  - test_name: "STAT Malaria RDT + Thick/Thin Peripheral Smear (parasite count)"
+    purpose: "Rapid detection and parasite density quantification (>10% or >500,000/uL)"
+    expected_findings: "Positive malaria parasitemia"
+    sensitivity: 0.963
+    specificity: 0.861
+    timing_and_stage: "STAT at presentation (sensitivity/specificity from Li 2017 pfHRP2 meta-analysis; smear needed for density/species)"
+    unit: "qualitative / parasites/uL"
+    loinc_code: null
+    limitations: "Do not delay parenteral artesunate if severe malaria is strongly suspected while awaiting microscopy."
+    source_id: SRC-WHO-MAL-2023
+  - test_name: "Severe Organ Dysfunction Panel (Glucose, Hemoglobin, Creatinine, Bilirubin, Bicarbonate/Lactate)"
+    purpose: "Detect WHO severe malaria laboratory criteria"
+    expected_findings: "Glucose < 40 mg/dL (<2.2 mmol/L), Hb < 7 g/dL (adults with >10,000/uL), Cr > 3 mg/dL (>265 umol/L), Bilirubin > 3 mg/dL (>50 umol/L), Bicarbonate < 15 mmol/L"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "STAT at presentation"
+    unit: "mg/dL, g/dL, mmol/L"
+    loinc_code: "718-7 (hemoglobin), 2160-0 (creatinine)"
+    limitations: "Organ dysfunction criteria are deterministic WHO diagnostic rules rather than probabilistic LRs."
+    source_id: SRC-WHO-MAL-2023
+
+supporting_and_opposing_evidence:
+  - finding: "Confirmed malaria parasitemia + >= 1 WHO severe clinical or lab feature"
+    direction: supports
+    evidence_strength: high
+    context: "Deterministic WHO diagnostic definition of severe malaria"
+    source_id: SRC-WHO-MAL-2023
+  - finding: "Negative RDT AND negative expert thick/thin smear"
+    direction: refutes
+    evidence_strength: high
+    context: "Rules out malaria in low-suspicion cases; repeat smears every 12-24h if clinical suspicion remains high"
+    source_id: SRC-WHO-MAL-2023
+
+emergency_warning_signs:
+  danger_signs:
+    - "ALL WHO clinical & laboratory severe criteria (GCS < 11, convulsions, prostration, shock, acidotic breathing, pulmonary edema, bleeding, jaundice, hemoglobinuria, Hb < 7, glucose < 40, Cr > 3, bilirubin > 3, hyperparasitemia)"
+  escalation_criteria: "Mandatory must-not-miss item; immediate emergency clinician alert, STAT IV artesunate, hypoglycemia check, ICU transfer."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Severe dengue, Leptospirosis, Scrub typhus, Sepsis, Meningitis]
+  evidence_limitations: "WHO severe criteria are deterministic thresholds, not Bayesian LRs."
+  unknown_or_pending: "Clinical Lead sign-off on rule-out protocol and severe P. vivax inclusion rules."

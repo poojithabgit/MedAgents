@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/medagents/claim.schema.json",
+  "title": "Claim",
+  "description": "Proposed clinical or evidence link claim. See docs/INTERFACES.md section 2 and docs/08-verification.md.",
+  "type": "object",
+  "required": ["claim_id", "encounter_id", "type", "proposed_by", "round"],
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {"type": "string", "minLength": 1},
+    "encounter_id": {"type": "string", "minLength": 1},
+    "type": {
+      "enum": [
+        "FINDING_DISEASE_LINK",
+        "LAB_INTERPRETATION",
+        "DRUG_CAUSE",
+        "TEST_SAFETY",
+        "FACT_CONSISTENCY",
+        "IMAGING_FINDING",
+        "MNM_STATUS"
+      ]
+    },
+    "finding_id": {"type": ["string", "null"]},
+    "hypothesis_id": {"type": ["string", "null"]},
+    "test_code": {"type": ["string", "null"]},
+    "proposed_relation": {"enum": ["supports", "refutes", null]},
+    "proposed_by": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 0}
+  }
+}

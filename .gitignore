@@ -1,0 +1,45 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test & lint caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+junit-report.xml
+
+# Environment secrets (never commit .env)
+.env
+.env.*
+!.env.example
+
+# Local SQLite databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# External / downloaded datasets
+data/
+data sets/*
+!data sets/mappings/
+!data sets/README.md
+!data sets/real_hospital_fever_collection_template.csv
+docs/medical_history.csv
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

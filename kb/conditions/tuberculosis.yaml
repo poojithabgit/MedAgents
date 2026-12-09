@@ -1,0 +1,81 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-tuberculosis
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: mnm-meningitis
+source_ids: [SRC-ZIFODYA-2021, SRC-HORNE-2026]
+linked_lr_ids: [lr-0015, lr-0016]
+
+condition_identification:
+  condition_name: "Tuberculosis (TB)"
+  standard_terminology:
+    snomed_ct: "56717001"
+    snomed_display: "Tuberculosis (disorder)"
+  definition: "Chronic/subacute granulomatous bacterial infection caused by Mycobacterium tuberculosis complex, most commonly affecting the lungs (pulmonary TB) or extrapulmonary sites (pleural, lymph node, meningeal, miliary)."
+  classification: "Mycobacterial infection (pulmonary vs extrapulmonary / disseminated TB)"
+  icd10_code: "A15.0 (Pulmonary TB confirmed) / A17.0 (TB meningitis)"
+  clinical_context: "Indian outpatient and emergency adult febrile illness (typically subacute > 2 weeks, though can present acutely or as PUO)"
+  adult_population_applicability: "Yes (India has the highest global TB burden)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Prolonged fever (often >= 2 weeks, low-to-moderate grade with evening rise)"
+    - "Cough >= 2 weeks (productive or hemoptysis)"
+    - "Night sweats, unintentional weight loss, anorexia"
+  important_clinical_signs:
+    - "Cachexia / weight loss"
+    - "Cervical/supraclavicular lymphadenopathy"
+    - "Apical crackles, bronchial breathing, or pleural effusion signs"
+  fever_pattern_and_duration: "Subacute/chronic fever (>= 2 weeks) rather than < 5-day acute fever; important PUO cause in South Asia."
+  disease_progression: "Progressive pulmonary destruction, miliary dissemination, TB meningitis (must-not-miss CNS complication), or respiratory failure."
+  risk_factors:
+    - "HIV co-infection, diabetes mellitus, malnutrition, overcrowding, household TB contact, prior TB, immunosuppression"
+  exposures: "Airborne droplet nuclei from active pulmonary TB contacts in high-burden Indian settings"
+  india_epidemiology: "Leading cause of PUO in South Asia (Gupta 2026 systematic review); high priority under India NTEP."
+
+laboratory_investigations:
+  - test_name: "Xpert MTB/RIF Ultra (CBNAAT)"
+    purpose: "Rapid WHO/NTEP-recommended molecular detection of M. tuberculosis and rifampicin resistance"
+    expected_findings: "MTB detected + rifampicin resistance status"
+    sensitivity: 0.909
+    specificity: 0.956
+    timing_and_stage: "Presumptive pulmonary TB (Zifodya 2021 Cochrane: sens 90.9%, spec 95.6%; smear-negative sens 77.5%)"
+    unit: "qualitative / semi-quantitative"
+    loinc_code: null
+    limitations: "Lower specificity in patients with prior TB history due to residual DNA detection (trace-positive)."
+    source_id: SRC-ZIFODYA-2021
+  - test_name: "Sputum AFB smear microscopy"
+    purpose: "Conventional microscopy screening"
+    expected_findings: "Acid-fast bacilli visualized"
+    sensitivity: 0.647
+    specificity: 0.999
+    timing_and_stage: "Presumptive pulmonary TB (Horne 2026 Cochrane: sens 64.7% vs Xpert Ultra 93.1%)"
+    unit: "qualitative / grade"
+    loinc_code: null
+    limitations: "Misses ~35% of culture-positive pulmonary TB and even higher proportion in HIV/paucibacillary disease."
+    source_id: SRC-HORNE-2026
+
+supporting_and_opposing_evidence:
+  - finding: "Xpert MTB/RIF Ultra positive (non-trace, no recent prior TB)"
+    direction: supports
+    evidence_strength: high
+    context: "Pooled sensitivity 90.9%, specificity 95.6% vs mycobacterial culture (Zifodya 2021)"
+    source_id: SRC-ZIFODYA-2021
+  - finding: "Negative sputum smear microscopy"
+    direction: does_not_rule_out
+    evidence_strength: high
+    context: "Pooled sensitivity only 64.7% (Horne 2026); proceed to NAAT/culture/CXR if TB suspected"
+    source_id: SRC-HORNE-2026
+
+emergency_warning_signs:
+  danger_signs:
+    - "Massive hemoptysis"
+    - "Neck stiffness, altered consciousness, cranial nerve palsy (TB meningitis)"
+    - "Severe hypoxemia / miliary respiratory distress"
+  escalation_criteria: "Escalate CNS symptoms immediately to mnm-meningitis pathway; isolate suspected infectious pulmonary TB."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Community-acquired pneumonia, Typhoid, Scrub typhus, Meningitis, Malignancy]
+  evidence_limitations: "Clinical symptom LRs (cough >= 2 weeks, weight loss, night sweats) in Indian adult fever cohorts are not yet extracted (stored null)."
+  unknown_or_pending: "Extrapulmonary TB (CSF/pleural) Xpert Ultra LRs and NTEP guideline chunk indexing."

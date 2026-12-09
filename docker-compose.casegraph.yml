@@ -1,0 +1,25 @@
+# Dedicated PostgreSQL service for the MedAgents Case Graph (P0-3).
+# Completely separate from docker-compose.yml (which hosts HAPI FHIR's internal 'hapi' DB).
+# Bound strictly to 127.0.0.1:5433 (never exposed publicly).
+
+services:
+  casegraph-postgres:
+    image: postgres:17-alpine
+    container_name: medagents-casegraph-postgres
+    environment:
+      POSTGRES_USER: ${MEDAGENTS_PG_USER:-medagents_user}
+      POSTGRES_PASSWORD: ${MEDAGENTS_PG_PASSWORD:?Set MEDAGENTS_PG_PASSWORD in .env}
+      POSTGRES_DB: ${MEDAGENTS_PG_DATABASE:-medagents_casegraph}
+    ports:
+      - "127.0.0.1:${MEDAGENTS_PG_PORT:-5433}:5432"
+    volumes:
+      - casegraph_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MEDAGENTS_PG_USER:-medagents_user} -d ${MEDAGENTS_PG_DATABASE:-medagents_casegraph}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  casegraph_pgdata:

@@ -1,0 +1,80 @@
+# MedAgents Fever Knowledge Base — Must-Not-Miss Condition Record
+condition_id: cond-severe-dengue
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: true
+must_not_miss_escalation_ref: mnm-severe-dengue
+source_ids: [SRC-WHO-DEN-2009, SRC-ZHANG-2015, SRC-SASCH-2026]
+linked_lr_ids: [lr-0001]
+
+condition_identification:
+  condition_name: "Severe dengue"
+  standard_terminology:
+    snomed_ct: "20927009"
+    snomed_display: "Dengue hemorrhagic fever / Severe dengue (disorder)"
+  definition: "Dengue infection complicated by severe plasma leakage (leading to shock or fluid accumulation with respiratory distress), severe bleeding, or severe organ involvement (AST/ALT >= 1000 U/L, CNS impaired consciousness, heart/renal failure)."
+  classification: "MUST-NOT-MISS viral hemorrhagic emergency (WHO 2009)"
+  icd10_code: "A97.2 (Severe dengue)"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever (critical phase typically days 3-7)"
+  adult_population_applicability: "Yes (high adult morbidity/mortality during monsoon/post-monsoon outbreaks in India)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Recent or current acute fever (warning signs often appear as fever subsides around days 3-7)"
+    - "Severe abdominal pain, persistent vomiting"
+    - "Lethargy/restlessness, dizziness/syncope, mucosal bleeding"
+  important_clinical_signs:
+    - "Narrow pulse pressure (<= 20 mmHg), hypotension, cold clammy skin, rapid weak pulse (dengue shock)"
+    - "Pleural effusion or ascites (clinical fluid accumulation)"
+    - "Hepatomegaly > 2 cm, active GI/mucosal hemorrhage, GCS < 15"
+  fever_pattern_and_duration: "Defervescence around days 3-7 marks the highest-risk critical plasma-leakage window (24-48 hours)."
+  disease_progression: "Compensated shock (narrow pulse pressure) -> Decompensated hypotensive shock -> Multi-organ failure / massive GI hemorrhage."
+  risk_factors:
+    - "Secondary heterotypic dengue infection, pregnancy, diabetes, hypertension, elderly, delayed fluid resuscitation"
+  exposures: "Endemic urban/semi-urban Indian dengue transmission"
+  india_epidemiology: "Major driver of emergency fever hospitalizations and ICU admissions across India from July to November."
+
+laboratory_investigations:
+  - test_name: "Serial CBC (Hematocrit & Platelets) + LFT (AST/ALT)"
+    purpose: "Detect hemoconcentration (rising HCT with falling platelets) and severe hepatic involvement (AST/ALT >= 1000 U/L)"
+    expected_findings: "Hematocrit rise >= 20% above baseline, rapidly falling platelets (often < 50,000-100,000/uL), AST/ALT >= 1000 U/L in severe organ involvement"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "STAT and serial every 6-12h during critical phase"
+    unit: "%, 10*3/uL, U/L"
+    loinc_code: "777-3 (platelets)"
+    limitations: "Drop in hematocrit during shock with active bleeding signals occult hemorrhage."
+    source_id: SRC-WHO-DEN-2009
+  - test_name: "Dengue NS1 antigen & IgM ELISA"
+    purpose: "Etiologic confirmation of dengue infection"
+    expected_findings: "NS1 positive (days 1-5) and/or IgM positive (day >= 4-5)"
+    sensitivity: 0.66
+    specificity: 0.979
+    timing_and_stage: "NS1 overall sensitivity 66%, spec 97.9% (Zhang 2015); combined NS1+IgM improves detection across days 1-9 (Saschenbrecker 2026)"
+    unit: "qualitative"
+    loinc_code: null
+    limitations: "Negative NS1 on days 5-7 when severe dengue presents does NOT exclude dengue; must test IgM and manage clinically on warning signs."
+    source_id: SRC-ZHANG-2015
+
+supporting_and_opposing_evidence:
+  - finding: "ANY of the 7 WHO 2009 warning signs (abdominal pain, persistent vomiting, fluid accumulation, mucosal bleeding, lethargy/restlessness, hepatomegaly >2cm, rising HCT + falling platelets)"
+    direction: supports
+    evidence_strength: high
+    context: "Deterministic WHO 2009 escalation trigger for close inpatient monitoring"
+    source_id: SRC-WHO-DEN-2009
+  - finding: "Fever resolution at day 4-6 accompanied by abdominal pain or rising hematocrit"
+    direction: supports
+    evidence_strength: high
+    context: "Defervescence does NOT mean recovery if warning signs or hemoconcentration are present"
+    source_id: SRC-WHO-DEN-2009
+
+emergency_warning_signs:
+  danger_signs:
+    - "Narrow pulse pressure <= 20 mmHg, hypotension, cold extremities"
+    - "ANY WHO 2009 warning sign, severe bleeding, AST/ALT >= 1000 U/L, altered sensorium, respiratory distress"
+  escalation_criteria: "Mandatory must-not-miss item; immediate emergency clinician alert and WHO/NVBDCP isotonic crystalloid resuscitation protocol."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Severe malaria, Leptospirosis, Scrub typhus, Sepsis, Typhoid]
+  evidence_limitations: "Pooled diagnostic LRs of individual WHO warning signs for predicting shock in Indian adults require dedicated systematic review extraction."
+  unknown_or_pending: "Clinical Lead sign-off on alert thresholds and serial HCT delta rules."

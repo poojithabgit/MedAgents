@@ -1,0 +1,80 @@
+# MedAgents Fever Knowledge Base — Must-Not-Miss Condition Record
+condition_id: cond-sepsis
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: true
+must_not_miss_escalation_ref: mnm-sepsis
+source_ids: [SRC-SSC-2021, SRC-FERNANDO-2018, SRC-POSPISIL-2026]
+linked_lr_ids: [lr-0017, lr-0018, lr-0025, lr-0026]
+
+condition_identification:
+  condition_name: "Sepsis / Septic shock"
+  standard_terminology:
+    snomed_ct: "91302008"
+    snomed_display: "Sepsis (disorder)"
+  definition: "Life-threatening organ dysfunction caused by a dysregulated host response to infection (Sepsis-3: suspected infection with acute SOFA score increase >= 2)."
+  classification: "MUST-NOT-MISS acute life-threatening syndrome"
+  icd10_code: "A41.9 (Sepsis, unspecified) / R65.21 (Septic shock)"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever (can complicate bacterial, rickettsial, leptospiral, or parasitic infections)"
+  adult_population_applicability: "Yes (all adults with suspected infection)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Fever or hypothermia, rigors"
+    - "Malaise, extreme weakness, breathlessness, dizziness/syncope"
+    - "Confusion or altered behavior"
+  important_clinical_signs:
+    - "Hypotension (SBP < 90 mmHg or MAP < 65 mmHg), tachycardia, tachypnea (RR >= 22)"
+    - "Altered mental status (GCS < 15)"
+    - "Prolonged capillary refill (> 3s), cold/mottled extremities, oliguria"
+  fever_pattern_and_duration: "Any duration; absence of fever (hypothermia < 36.0 C) in elderly/immunocompromised can still represent severe sepsis."
+  disease_progression: "Rapid progression to septic shock, ARDS, AKI, DIC, and death within hours without resuscitation and antimicrobials."
+  risk_factors:
+    - "Older age, diabetes, CKD, cirrhosis, immunosuppression, delayed antimicrobial therapy"
+  exposures: "Community bacterial (urosepsis, pneumonia, enteric), scrub typhus, leptospirosis, or severe malaria"
+  india_epidemiology: "Tropical AFI (scrub typhus, malaria, leptospirosis, enteric) frequently presents as culture-negative sepsis / MODS in Indian EDs."
+
+laboratory_investigations:
+  - test_name: "Serum lactate, CBC, RFT (creatinine), LFT (bilirubin), Blood gas, Blood cultures"
+    purpose: "Identify Sepsis-3 organ dysfunction (SOFA components) and occult hypoperfusion"
+    expected_findings: "Lactate >= 2.0 mmol/L, thrombocytopenia, rising creatinine/bilirubin, leukocytosis or leukopenia, PaO2/FiO2 drop"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "STAT at presentation"
+    unit: "mmol/L (lactate), mg/dL, 10*3/uL"
+    loinc_code: "2160-0 (creatinine), 6690-2 (WBC), 777-3 (platelets)"
+    limitations: "Lactate and blood cultures may be delayed or unavailable in peripheral OPDs; never delay antibiotics for cultures."
+    source_id: SRC-SSC-2021
+  - test_name: "Clinical Screening Scores: qSOFA (>= 2) vs SIRS (>= 2)"
+    purpose: "Bedside risk stratification and screening"
+    expected_findings: "qSOFA >= 2 (RR >= 22, SBP <= 100, GCS < 15); SIRS >= 2"
+    sensitivity: 0.608
+    specificity: 0.720
+    timing_and_stage: "At triage (Fernando 2018: qSOFA non-ICU sens 51.2%, spec 79.6%; SIRS sens 88.1%, spec 25.8%)"
+    unit: "score"
+    loinc_code: null
+    limitations: "SSC 2021 explicitly recommends AGAINST using qSOFA as a single standalone screening tool due to low sensitivity (51.2% outside ICU)."
+    source_id: SRC-SSC-2021
+
+supporting_and_opposing_evidence:
+  - finding: "SIRS >= 2 criteria"
+    direction: supports
+    evidence_strength: high
+    context: "High sensitivity (88.1%) for screening, low specificity (25.8%) in Fernando 2018 (n=385,333)"
+    source_id: SRC-FERNANDO-2018
+  - finding: "qSOFA < 2"
+    direction: does_not_rule_out
+    evidence_strength: high
+    context: "Non-ICU sensitivity only 51.2%; SSC 2021 forbids using negative qSOFA alone to exclude sepsis"
+    source_id: SRC-SSC-2021
+
+emergency_warning_signs:
+  danger_signs:
+    - "SBP < 90 mmHg or MAP < 65 mmHg or lactate >= 2 mmol/L"
+    - "GCS < 15, RR >= 22, SpO2 < 92%, oliguria"
+  escalation_criteria: "Mandatory must-not-miss item; immediate emergency clinician alert, sepsis bundle, and broad-spectrum antimicrobials."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Severe dengue, Severe malaria, Scrub typhus, Leptospirosis, Community-acquired pneumonia, UTI, Meningitis]
+  evidence_limitations: "Lactate, procalcitonin, and NEWS2 LRs specific to Indian tropical-sepsis ED cohorts are not yet extracted (stored null)."
+  unknown_or_pending: "Clinical Lead approval of alert_threshold_p_calibrated and local NEWS2/SOFA integration."

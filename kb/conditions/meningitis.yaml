@@ -1,0 +1,77 @@
+# MedAgents Fever Knowledge Base — Must-Not-Miss Condition Record
+condition_id: cond-meningitis
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: true
+must_not_miss_escalation_ref: mnm-meningitis
+source_ids: [SRC-ATTIA-1999]
+linked_lr_ids: [lr-0019]
+
+condition_identification:
+  condition_name: "Acute meningitis (bacterial meningitis / meningoencephalitis)"
+  standard_terminology:
+    snomed_ct: "7180009"
+    snomed_display: "Meningitis (disorder)"
+  definition: "Acute inflammation of the meninges (bacterial, viral, or tuberculous/rickettsial) presenting as a neurological medical emergency requiring immediate exclusion in febrile adults with headache or altered sensorium."
+  classification: "MUST-NOT-MISS CNS infectious emergency"
+  icd10_code: "G00.9 (Bacterial meningitis, unspecified) / G03.9"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever"
+  adult_population_applicability: "Yes (Attia 1999 systematically reviewed adult meningitis)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Fever"
+    - "Headache (pooled sensitivity 50%, 95% CI 32-68%)"
+    - "Nausea / vomiting (pooled sensitivity 30%, 95% CI 22-38%)"
+    - "Photophobia"
+  important_clinical_signs:
+    - "Neck stiffness (nuchal rigidity)"
+    - "Altered mental status / confusion / coma"
+    - "Jolt accentuation of headache (in fever + headache)"
+    - "Kernig sign and Brudzinski sign (low sensitivity; inadequately studied per Attia 1999)"
+    - "Seizures or petechial rash"
+  fever_pattern_and_duration: "Acute or subacute fever (hours to days; TB meningitis may be subacute)."
+  disease_progression: "Rapid cerebral edema, raised intracranial pressure, septic shock, cranial nerve palsies, herniation, or death if antibiotics delayed."
+  risk_factors:
+    - "Immunosuppression, splenectomy, CSF leak/head trauma, sinusitis/otitis, TB exposure, scrub typhus/leptospirosis meningoencephalitis"
+  exposures: "Respiratory droplets (N. meningitidis, S. pneumoniae), endemic CNS/tropical infections"
+  india_epidemiology: "Bacterial meningitis, TB meningitis, Japanese encephalitis, and rickettsial/scrub typhus meningoencephalitis are key differentials in India."
+
+laboratory_investigations:
+  - test_name: "Lumbar puncture (CSF analysis: cell count, protein, glucose, Gram stain, culture, PCR/CBNAAT)"
+    purpose: "Definitive reference standard for confirming or excluding meningitis"
+    expected_findings: "CSF pleocytosis (neutrophilic in bacterial), elevated protein, low CSF-to-serum glucose ratio"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "STAT after ruling out contraindications (CT head first if focal deficit, papilledema, seizure, immunocompromised, severe altered sensorium); do NOT delay antibiotics"
+    unit: "cells/uL, mg/dL"
+    loinc_code: null
+    limitations: "Prior antibiotics can sterilize CSF Gram stain/culture."
+    source_id: SRC-ATTIA-1999
+
+supporting_and_opposing_evidence:
+  - finding: "Absence of ALL three findings: fever, neck stiffness, AND altered mental status"
+    direction: refutes
+    evidence_strength: high
+    context: "Sensitivity 99-100% for having >= 1 of these 3 findings in Attia 1999 (NOTE: in an acute fever cohort, fever IS present, so absence of neck stiffness alone does NOT rule out meningitis)"
+    source_id: SRC-ATTIA-1999
+  - finding: "Jolt accentuation of headache (in fever + headache)"
+    direction: supports
+    evidence_strength: moderate
+    context: "Attia 1999: sens 100%, spec 54%, LR+ 2.2, LR- 0; HOWEVER subsequent ED studies showed lower sensitivity (~40-70%), so negative jolt accentuation MUST NOT rule out meningitis"
+    source_id: SRC-ATTIA-1999
+  - finding: "Absence of headache (sens 50%) or absence of nausea/vomiting (sens 30%)"
+    direction: does_not_rule_out
+    evidence_strength: high
+    context: "Individual symptoms have poor sensitivity and cannot exclude meningitis (Attia 1999)"
+    source_id: SRC-ATTIA-1999
+
+emergency_warning_signs:
+  danger_signs:
+    - "Neck stiffness, altered mental status (GCS < 15), new seizure, focal neurological deficit, petechial rash"
+  escalation_criteria: "Mandatory must-not-miss item; immediate emergency clinician alert, blood cultures, empiric IV antibiotics + dexamethasone, and urgent LP/CT workflow."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Dengue, Scrub typhus, Severe malaria, Typhoid encephalopathy, Sepsis]
+  evidence_limitations: "Attia 1999 highlighted inadequate studies on Kernig (1 study) and Brudzinski (0 subsequent studies); pooled neck stiffness & CSF threshold LRs require full-text table extraction."
+  unknown_or_pending: "Clinical Lead sign-off on rule-out thresholds and local Indian CNS-fever epidemiology."

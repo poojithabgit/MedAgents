@@ -1,0 +1,69 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-viral-fever
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: mnm-sepsis
+source_ids: [SRC-SUBRAMANYAM-2020]
+linked_lr_ids: []
+
+condition_identification:
+  condition_name: "Undifferentiated viral fever (self-limiting acute viral febrile illness)"
+  standard_terminology:
+    snomed_ct: "386661006 / 54150009 (syndromic)"
+    snomed_display: "Acute viral febrile illness (diagnosis of exclusion)"
+  definition: "Acute self-limiting febrile syndrome presumed viral in etiology after excluding dengue, malaria, enteric fever, scrub typhus, leptospirosis, bacterial organ infections, and must-not-miss emergencies."
+  classification: "Syndromic diagnosis of exclusion (includes non-dengue viral URI/ILI and self-limiting undifferentiated viral illness)"
+  icd10_code: "B34.9 (Viral infection, unspecified) / R50.9 (Fever, unspecified)"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever (especially days 1-3 without danger signs)"
+  adult_population_applicability: "Yes (Subramanyam 2020 Indian ED cohort: 78.1% of day 1-2 uncomplicated AUFI improved without specific investigations)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Acute low-to-moderate or high-grade fever (typically resolving in 2-5 days)"
+    - "Malaise, mild myalgia, headache"
+    - "Optional mild upper respiratory symptoms (rhinorrhea, sore throat, dry cough)"
+  important_clinical_signs:
+    - "Stable vital signs appropriate for temperature"
+    - "Absence of organomegaly, eschar, jaundice, focal consolidation, meningeal signs, or bleeding"
+  fever_pattern_and_duration: "Short-duration acute fever (< 5 days) showing spontaneous defervescence."
+  disease_progression: "Self-limiting recovery within 3-5 days; MUST be re-evaluated if fever persists >= 4-5 days or if any warning sign develops."
+  risk_factors:
+    - "Seasonal viral circulation, household/workplace sick contacts"
+  exposures: "Respiratory or community viral transmission"
+  india_epidemiology: "Very common in early days 1-2 of OPD/ED presentation (Subramanyam 2020: 72% of day 1-2 AUFI patients recovered without antibiotics)."
+
+laboratory_investigations:
+  - test_name: "Watchful waiting / targeted CBC + dengue/malaria screening if fever >= 3-4 days or warning signs"
+    purpose: "Avoid premature over-testing on days 1-2 while safely catching dengue/malaria/bacterial causes if persistent"
+    expected_findings: "Normal or mildly low WBC/lymphocytosis; normal platelets; negative malaria/dengue/bacterial workup"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "Reassess at 48-72h if fever persists"
+    unit: "N/A"
+    loinc_code: null
+    limitations: "Viral fever is a diagnosis of exclusion; early dengue, malaria, typhoid, and sepsis can mimic viral fever on days 1-2."
+    source_id: SRC-SUBRAMANYAM-2020
+
+supporting_and_opposing_evidence:
+  - finding: "Fever <= 2 days without localizing signs or red flags, improving clinically"
+    direction: supports_association
+    evidence_strength: low
+    context: "Subramanyam 2020 Indian ED retrospective study (n=212): 78.1% with 1-2d fever improved without investigations (not a diagnostic LR)"
+    source_id: SRC-SUBRAMANYAM-2020
+  - finding: "Fever >= 5 days, thrombocytopenia, organ dysfunction, or any red flag"
+    direction: refutes_association
+    evidence_strength: high
+    context: "Requires active workup for dengue, scrub typhus, enteric fever, malaria, leptospirosis, and must-not-miss conditions"
+    source_id: SRC-ICMR-RICK-2015
+
+emergency_warning_signs:
+  danger_signs:
+    - "Persistent fever > 3-5 days"
+    - "ANY WHO dengue warning sign, sepsis sign, altered sensorium, rash/bleeding, or hypoxemia"
+  escalation_criteria: "Never diagnose 'viral fever' without screening out all 4 must-not-miss conditions (sepsis, meningitis, severe malaria, severe dengue)."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Dengue, Malaria, Scrub typhus, Typhoid, Leptospirosis, Sepsis]
+  evidence_limitations: "No published diagnostic LRs exist for undifferentiated viral fever (all LRs stored null in missing_lr_gaps.yaml)."
+  unknown_or_pending: "Prospective Indian outpatient validation of safe early-deferral criteria."

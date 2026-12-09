@@ -1,0 +1,347 @@
+"""Read-only Knowledge Base loader and query interface for MedAgents Bayesian scoring."""
+
+import csv
+import json
+from pathlib import Path
+from typing import Any
+
+import jsonschema
+import yaml
+
+from src.common.errors import SchemaValidationError, SourceUnavailableError
+from src.common.models import Concept, PatientContext
+from src.reasoning.models import (
+    ConditionDefinition,
+    IllnessDayWindow,
+    KBLikelihoodRatio,
+    PriorEntry,
+    SourceMetadata,
+)
+
+
+def _is_reviewed_approved(reviewed_by: list[str]) -> bool:
+    """Return True ONLY when >= 2 named reviewers exist and none contain pending markers."""
+    if len(reviewed_by) < 2:
+        return False
+    for reviewer in reviewed_by:
+        upper = reviewer.strip().upper()
+        if not upper or "PENDING" in upper or "NEEDS_" in upper or "UNREVIEWED" in upper:
+            return False
+    return True
+
+
+def _extract_source_id(notes: str | None) -> str | None:
+    if not notes:
+        return None
+    for part in notes.replace(";", " ").split():
+        cleaned = part.strip(",.()")
+        if cleaned.startswith("SRC-"):
+            return cleaned
+    return None
+
+
+class KnowledgeBase:
+    """Strictly read-only medical Knowledge Base loaded from `kb/` or synthetic test fixtures."""
+
+    def __init__(
+        self,
+        *,
+        version: str,
+        conditions: list[ConditionDefinition],
+        priors: list[PriorEntry],
+        likelihood_ratios: list[KBLikelihoodRatio],
+        sources: dict[str, SourceMetadata] | None = None,
+    ) -> None:
+        self.version = version
+        self._conditions_by_id: dict[str, ConditionDefinition] = {
+            c.condition_id: c for c in conditions
+        }
+        self._conditions_by_code: dict[str, ConditionDefinition] = {
+            c.snomed_ct: c for c in conditions
+        }
+        self._priors = list(priors)
+        self._lrs = list(likelihood_ratios)
+        self._sources = dict(sources or {})
+
+    @classmethod
+    def from_fixtures(
+        cls,
+        *,
+        version: str = "synthetic-test-kb-0.1",
+        conditions: list[ConditionDefinition],
+        priors: list[PriorEntry],
+        likelihood_ratios: list[KBLikelihoodRatio],
+        sources: dict[str, SourceMetadata] | None = None,
+    ) -> "KnowledgeBase":
+        """Construct an in-memory KnowledgeBase strictly for deterministic synthetic tests."""
+        return cls(
+            version=version,
+            conditions=conditions,
+            priors=priors,
+            likelihood_ratios=likelihood_ratios,
+            sources=sources,
+        )
+
+    @classmethod
+    def load(
+        cls,
+        kb_dir: Path | str,
+        *,
+        schema_path: Path | str | None = None,
+        version: str = "kb-0.1",
+    ) -> "KnowledgeBase":
+        """Load real Fever KB YAML/CSV tables read-only with JSON Schema validation."""
+        root = Path(kb_dir)
+        if not root.exists():
+            raise SourceUnavailableError(f"Knowledge base directory not found: {root}")
+
+        resolved_schema = (
+            Path(schema_path)
+            if schema_path
+            else root.parent / "schemas" / "likelihood-ratio.schema.json"
+        )
+        if not resolved_schema.exists():
+            raise SourceUnavailableError(
+                f"Required likelihood-ratio schema not found: {resolved_schema}"
+            )
+        lr_schema = json.loads(resolved_schema.read_text(encoding="utf-8"))
+
+        # 1. Source registry
+        sources: dict[str, SourceMetadata] = {}
+        reg_path = root / "sources" / "source_registry.csv"
+        if reg_path.exists():
+            with reg_path.open("r", encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    sid = (row.get("source_id") or "").strip()
+                    if sid:
+                        sources[sid] = SourceMetadata(
+                            source_id=sid,
+                            title=row.get("title"),
+                            citation=f"{row.get('organization_or_authors', '')} ({row.get('publication_year', '')})",
+                            doi=row.get("url_or_doi"),
+                            population_studied=row.get("population_studied"),
+                            verification_status=(row.get("verification_status") or "SOURCE_VERIFIED").strip(),
+                            clinically_approved=(row.get("verification_status") or "").strip().upper()
+                            == "CLINICALLY_APPROVED",
+                        )
+
+        # 2. Study details mapped by lr_id
+        study_details: dict[str, dict[str, Any]] = {}
+        study_path = root / "evidence" / "lr_study_details.csv"
+        if study_path.exists():
+            with study_path.open("r", encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    lr_id = (row.get("lr_id") or "").strip()
+                    if lr_id:
+                        study_details[lr_id] = dict(row)
+
+        # 3. Conditions YAML
+        conditions: list[ConditionDefinition] = []
+        cond_dir = root / "conditions"
+        if cond_dir.exists():
+            for yaml_file in sorted(cond_dir.glob("*.yaml")):
+                doc = yaml.safe_load(yaml_file.read_text(encoding="utf-8"))
+                if not isinstance(doc, dict):
+                    continue
+                ident = doc.get("condition_identification") or {}
+                term = ident.get("standard_terminology") or {}
+                review_str = str(doc.get("review_status") or "NEEDS_CLINICAL_REVIEW").upper()
+                conditions.append(
+                    ConditionDefinition(
+                        condition_id=str(doc["condition_id"]),
+                        name=str(ident.get("condition_name") or yaml_file.stem),
+                        snomed_ct=str(term.get("snomed_ct") or doc["condition_id"]),
+                        icd10_code=ident.get("icd10_code"),
+                        source_ids=list(doc.get("source_ids") or []),
+                        clinically_approved=(review_str == "CLINICALLY_APPROVED"),
+                    )
+                )
+
+        # 4. Likelihood ratios YAML
+        lr_entries: list[KBLikelihoodRatio] = []
+        lr_path = root / "evidence" / "likelihood_ratios.yaml"
+        if lr_path.exists():
+            raw_list = yaml.safe_load(lr_path.read_text(encoding="utf-8"))
+            if not isinstance(raw_list, list):
+                raise SchemaValidationError("likelihood_ratios.yaml must contain a YAML list.")
+            for raw_entry in raw_list:
+                try:
+                    jsonschema.validate(instance=raw_entry, schema=lr_schema)
+                except jsonschema.ValidationError as exc:
+                    raise SchemaValidationError(
+                        f"KB LR entry '{raw_entry.get('id')}' failed schema validation: {exc.message}"
+                    ) from exc
+
+                lr_id = str(raw_entry["id"])
+                detail = study_details.get(lr_id, {})
+                src_block = raw_entry.get("source") or {}
+                reviewed_by = [str(r) for r in (raw_entry.get("reviewed_by") or [])]
+                source_id = detail.get("source_id") or _extract_source_id(raw_entry.get("notes"))
+
+                vid = raw_entry.get("valid_illness_days")
+                illness_window = (
+                    IllnessDayWindow.model_validate(vid) if isinstance(vid, dict) else None
+                )
+
+                detail_approved = (
+                    str(detail.get("review_status") or "").strip().upper() == "CLINICALLY_APPROVED"
+                )
+                lr_entries.append(
+                    KBLikelihoodRatio(
+                        id=lr_id,
+                        disease=Concept.model_validate(raw_entry["disease"]),
+                        finding=Concept.model_validate(raw_entry["finding"]),
+                        finding_group=raw_entry.get("finding_group"),
+                        is_group_combined=bool(raw_entry.get("is_group_combined", False)),
+                        lr_positive=raw_entry.get("lr_positive"),
+                        lr_negative=raw_entry.get("lr_negative"),
+                        sensitivity=raw_entry.get("sensitivity"),
+                        specificity=raw_entry.get("specificity"),
+                        valid_illness_days=illness_window,
+                        population=str(raw_entry["population"]),
+                        source_id=source_id,
+                        source_type=str(src_block["type"]),
+                        citation=str(src_block["citation"]),
+                        doi=src_block.get("doi"),
+                        quality=raw_entry["quality"],
+                        reviewed_by=reviewed_by,
+                        clinically_approved=_is_reviewed_approved(reviewed_by) and detail_approved,
+                        version=str(raw_entry.get("version") or version),
+                        notes=raw_entry.get("notes"),
+                        confidence_intervals=detail.get("confidence_intervals"),
+                        geographic_setting=detail.get("geographic_setting"),
+                        clinical_setting=detail.get("clinical_setting"),
+                        limitations=detail.get("limitations"),
+                    )
+                )
+
+        # 5. Optional priors.csv (remains absent until clinically approved)
+        priors: list[PriorEntry] = []
+        priors_path = root / "priors.csv"
+        if priors_path.exists():
+            with priors_path.open("r", encoding="utf-8-sig", newline="") as handle:
+                for row in csv.DictReader(handle):
+                    raw_p = (row.get("prior") or "").strip()
+                    p_val = None if raw_p.lower() in {"", "null", "none"} else float(raw_p)
+                    review_ok = (row.get("review_status") or "").strip().upper() == "CLINICALLY_APPROVED"
+                    priors.append(
+                        PriorEntry(
+                            condition_id=str(row.get("condition_id") or row.get("disease_name") or ""),
+                            disease_code=row.get("disease_snomed"),
+                            complaint=str(row.get("complaint") or "acute_fever"),
+                            age_band=str(row.get("age_band") or "adult"),
+                            season=str(row.get("season") or "any"),
+                            region=str(row.get("region") or "india"),
+                            clinical_setting=str(row.get("clinical_setting") or "OPD"),
+                            prior=p_val,
+                            source_id=str(row.get("source") or "UNKNOWN"),
+                            citation=str(row.get("citation") or row.get("source") or ""),
+                            clinically_approved=review_ok,
+                            version=str(row.get("version") or version),
+                        )
+                    )
+
+        return cls(
+            version=version,
+            conditions=conditions,
+            priors=priors,
+            likelihood_ratios=lr_entries,
+            sources=sources,
+        )
+
+    def list_conditions(self) -> list[ConditionDefinition]:
+        """Return all defined conditions in deterministic order."""
+        return sorted(self._conditions_by_id.values(), key=lambda c: c.condition_id)
+
+    def get_condition(self, identifier: str) -> ConditionDefinition | None:
+        """Lookup a condition by condition_id (e.g. 'cond-dengue') or SNOMED code."""
+        if identifier in self._conditions_by_id:
+            return self._conditions_by_id[identifier]
+        if identifier in self._conditions_by_code:
+            return self._conditions_by_code[identifier]
+        for cond in self._conditions_by_id.values():
+            if cond.name.lower() == identifier.lower():
+                return cond
+        return None
+
+    def get_prior(
+        self,
+        condition_identifier: str,
+        *,
+        context: PatientContext | None = None,
+        require_approved: bool = True,
+    ) -> tuple[PriorEntry | None, str | None]:
+        """Retrieve best matching prior without ever inventing a fallback probability."""
+        cond = self.get_condition(condition_identifier)
+        target_ids = {condition_identifier}
+        if cond is not None:
+            target_ids.add(cond.condition_id)
+            target_ids.add(cond.snomed_ct)
+
+        candidates = [
+            p
+            for p in self._priors
+            if (p.condition_id in target_ids or (p.disease_code and p.disease_code in target_ids))
+        ]
+        if not candidates:
+            return None, "No prior probability entry exists in KB for this condition."
+
+        approved = [p for p in candidates if p.clinically_approved] if require_approved else candidates
+        if require_approved and not approved:
+            return None, "Matching prior entry is unreviewed/unapproved (awaiting clinical lead sign-off)."
+
+        ctx = context or PatientContext()
+        def _score_match(entry: PriorEntry) -> tuple[int, int, int, int]:
+            return (
+                int(bool(ctx.presenting_complaint and entry.complaint == ctx.presenting_complaint)),
+                int(bool(ctx.season and entry.season == ctx.season)),
+                int(bool(ctx.region and entry.region == ctx.region)),
+                int(bool(ctx.setting and entry.clinical_setting.upper() == ctx.setting.upper())),
+            )
+
+        best = max(approved, key=_score_match)
+        if best.prior is None:
+            return None, "Matching prior entry contains explicit null prior."
+        return best, None
+
+    def find_lrs(
+        self,
+        condition_identifier: str,
+        concept: Concept,
+    ) -> list[KBLikelihoodRatio]:
+        """Return matching single or component LR entries for `(condition, finding concept)`."""
+        cond = self.get_condition(condition_identifier)
+        target_codes = {condition_identifier}
+        if cond is not None:
+            target_codes.add(cond.condition_id)
+            target_codes.add(cond.snomed_ct)
+
+        matches: list[KBLikelihoodRatio] = []
+        for lr in self._lrs:
+            if lr.is_group_combined:
+                continue
+            if lr.disease.code in target_codes or (cond and lr.disease.display.lower() == cond.name.lower()):
+                if lr.finding.system == concept.system and lr.finding.code == concept.code:
+                    matches.append(lr)
+        return matches
+
+    def find_combined_group_lr(
+        self,
+        condition_identifier: str,
+        finding_group: str,
+    ) -> KBLikelihoodRatio | None:
+        """Return an explicit combined-pattern LR entry (`is_group_combined=True`) if present."""
+        cond = self.get_condition(condition_identifier)
+        target_codes = {condition_identifier}
+        if cond is not None:
+            target_codes.add(cond.condition_id)
+            target_codes.add(cond.snomed_ct)
+
+        for lr in self._lrs:
+            if (
+                lr.is_group_combined
+                and lr.finding_group == finding_group
+                and (lr.disease.code in target_codes or (cond and lr.disease.display.lower() == cond.name.lower()))
+            ):
+                return lr
+        return None

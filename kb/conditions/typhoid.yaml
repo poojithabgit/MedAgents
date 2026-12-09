@@ -1,0 +1,109 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-typhoid
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: null
+source_ids: [SRC-WIJEDORU-2017, SRC-CHRISPAL-2010]
+linked_lr_ids: [lr-0005, lr-0006]
+
+condition_identification:
+  condition_name: "Typhoid fever (enteric fever)"
+  standard_terminology:
+    snomed_ct: "4834000"
+    snomed_display: "Typhoid fever (disorder)"
+  definition: "Systemic bacterial infection caused by Salmonella enterica serovar Typhi (and Paratyphi A/B/C for paratyphoid/enteric fever)."
+  classification: "Systemic bacterial enteric febrile illness"
+  icd10_code: "A01.0 (Typhoid fever) / A01.1-A01.4 (Paratyphoid)"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever"
+  adult_population_applicability: "Yes (endemic across urban and rural India)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Sustained/progressive fever (often >= 5 days at presentation)"
+    - "Headache and malaise"
+    - "Abdominal discomfort, loose stools or constipation"
+    - "Anorexia, dry cough"
+  important_clinical_signs:
+    - "Coated tongue, abdominal tenderness"
+    - "Hepatosplenomegaly"
+    - "Relative bradycardia (inconsistent)"
+  fever_pattern_and_duration: "Often subacute/sustained fever lasting 5-21 days; step-ladder pattern frequently altered by antipyretics/prior antibiotics."
+  disease_progression: "Untreated disease can progress in weeks 2-3 to intestinal hemorrhage, ileal perforation, encephalopathy, or septic shock."
+  risk_factors:
+    - "Contaminated drinking water or street food; poor sanitation"
+    - "Prior incomplete antibiotic courses (reduces blood culture yield)"
+  exposures: "Fecal-oral transmission in endemic areas across South Asia"
+  india_epidemiology: "8.0% of hospitalized adult AFI in South India cohort (Chrispal 2010); rising fluoroquinolone/MDR resistance in South Asia."
+
+laboratory_investigations:
+  - test_name: "Blood culture"
+    purpose: "Definitive microbiological isolation and antimicrobial susceptibility testing"
+    expected_findings: "Growth of Salmonella enterica serovar Typhi or Paratyphi"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "Highest yield in week 1 before antibiotics (reported ~40-60% sensitivity, near-100% specificity; turnaround 48-72h)"
+    unit: "qualitative + AST"
+    loinc_code: null
+    limitations: "Low sensitivity (~40-60%), further reduced by prior antibiotic exposure; slow turnaround."
+    source_id: SRC-WIJEDORU-2017
+  - test_name: "Typhidot RDT"
+    purpose: "Rapid detection of IgM/IgG antibodies against S. Typhi 50-kD OMP"
+    expected_findings: "Positive IgM in acute typhoid"
+    sensitivity: 0.84
+    specificity: 0.79
+    timing_and_stage: "Moderate accuracy; indeterminate-adjusted sens 78%, spec 77%"
+    unit: "qualitative"
+    loinc_code: null
+    limitations: "Low GRADE certainty (Wijedoru 2017); detects S. Typhi only (misses S. Paratyphi A); persistent IgG causes false positives."
+    source_id: SRC-WIJEDORU-2017
+  - test_name: "TUBEX RDT"
+    purpose: "Rapid O9 antigen inhibition test for S. Typhi"
+    expected_findings: "Positive score >= 4"
+    sensitivity: 0.78
+    specificity: 0.87
+    timing_and_stage: "Acute febrile presentation"
+    unit: "semi-quantitative"
+    loinc_code: null
+    limitations: "Low GRADE certainty (Wijedoru 2017); misses S. Paratyphi A."
+    source_id: SRC-WIJEDORU-2017
+  - test_name: "Widal test"
+    purpose: "Legacy agglutination test against O and H antigens"
+    expected_findings: "Fourfold titer rise in paired sera (10-14d apart)"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "Week 2+; single acute sample unreliable in endemic India"
+    unit: "titer"
+    loinc_code: null
+    limitations: "High false-positive rate in endemic regions due to prior exposure/vaccination and cross-reactivity; WHO advises against relying on single-sample Widal."
+    source_id: SRC-WIJEDORU-2017
+
+supporting_and_opposing_evidence:
+  - finding: "Blood culture positive for S. Typhi/Paratyphi"
+    direction: supports
+    evidence_strength: high
+    context: "Confirmatory reference standard"
+    source_id: SRC-WIJEDORU-2017
+  - finding: "Blood culture negative"
+    direction: does_not_rule_out
+    evidence_strength: high
+    context: "Sensitivity is only moderate (~40-60%), especially after antibiotics"
+    source_id: SRC-WIJEDORU-2017
+  - finding: "Loose stools, normal-to-low WBC, normal platelet counts"
+    direction: supports_association
+    evidence_strength: moderate
+    context: "Association vs other tropical AFIs in Chrispal 2010 (normal platelets help distinguish from dengue/malaria)"
+    source_id: SRC-CHRISPAL-2010
+
+emergency_warning_signs:
+  danger_signs:
+    - "Severe abdominal pain, guarding, rigidity (suspected intestinal perforation)"
+    - "GI bleeding / melena"
+    - "Altered sensorium / typhoid encephalopathy"
+    - "Hypotension / sepsis criteria"
+  escalation_criteria: "Escalate immediately to mnm-sepsis and urgent surgical evaluation if perforation or shock suspected."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Dengue, Scrub typhus, Malaria, Leptospirosis, Viral fever, Sepsis]
+  evidence_limitations: "Cochrane review (Wijedoru 2017) rated RDT certainty as low; clinical sign LRs and Widal LRs are unavailable/unstandardized."
+  unknown_or_pending: "S. Paratyphi A burden and regional AMR profiles for empiric guidance."

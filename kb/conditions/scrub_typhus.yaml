@@ -1,0 +1,99 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-scrub-typhus
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: mnm-sepsis
+source_ids: [SRC-ICMR-RICK-2015, SRC-CAJ-2026, SRC-CHRISPAL-2010, SRC-PUNEKAR-2024, SRC-JOSEPH-2025, SRC-DEHANKAR-2026, SRC-BLACKSELL-2026]
+linked_lr_ids: [lr-0029]
+
+condition_identification:
+  condition_name: "Scrub typhus"
+  standard_terminology:
+    snomed_ct: "77970007"
+    snomed_display: "Scrub typhus (disorder)"
+  definition: "Acute rickettsial zoonosis caused by Orientia tsutsugamushi, transmitted by the bite of larval trombiculid mites (chiggers)."
+  classification: "Vector-borne bacterial (rickettsial) acute febrile illness"
+  icd10_code: "A75.3"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever"
+  adult_population_applicability: "Yes (accounts for ~14.6% of all Indian AUFI hospital admissions and up to 47.5% in South Indian tertiary cohorts)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Fever (100% in Indian meta-analysis; ICMR suspects >= 5 days, or < 5 days if eschar present)"
+    - "Severe headache and myalgia"
+    - "Cough / breathlessness (pulmonary involvement)"
+    - "Nausea, vomiting, abdominal pain"
+  important_clinical_signs:
+    - "Necrotic eschar at chigger bite site (axilla, groin, perineum, inframammary, neck; documented in 21.40% [95% CI 15.10-29.20%] of Indian AUFI cases)"
+    - "Regional/generalized lymphadenopathy"
+    - "Maculopapular rash (less visible in darker skin tones)"
+    - "Hepatosplenomegaly"
+  fever_pattern_and_duration: "High-grade undifferentiated fever >= 5 days; defervescence typically within 48h of doxycycline."
+  disease_progression: "Therapeutic delay > 7 days significantly increases mortality (pOR 3.42, 95% CI 2.15-5.44) via MODS (pOR 5.18), ARDS (pOR 4.12), AKI (pOR 3.25), or meningoencephalitis."
+  risk_factors:
+    - "Agricultural/paddy field work, scrub/vegetation exposure, rural or peri-urban residence"
+  exposures: "Chigger bite in scrub vegetation, farms, gardens, monsoon/post-monsoon months"
+  india_epidemiology: "Pooled Indian AUFI prevalence 14.60% (95% CI 11.27-18.71% across 27,892 patients; East/Central 22.70%, South 16.70%, North 13.80%, West 2.50%; pooled inpatient mortality 4.92%; C A J et al. 2026)."
+
+laboratory_investigations:
+  - test_name: "Scrub typhus IgM ELISA (56-kDa recombinant antigen)"
+    purpose: "Preferred practical diagnostic test per DHR-ICMR guidelines"
+    expected_findings: "OD > 0.5 (ICMR baseline cutoff; regional validation recommended)"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "End of week 1 onward (IgM rises around days 5-7)"
+    unit: "OD ratio / qualitative"
+    loinc_code: null
+    limitations: "Commercial kit OD cutoffs lack universal standardization across endemic regions; negative early (< day 5) does not rule out disease."
+    source_id: SRC-ICMR-RICK-2015
+  - test_name: "Orientia tsutsugamushi PCR (whole blood / eschar swab)"
+    purpose: "Early confirmatory molecular detection"
+    expected_findings: "O. tsutsugamushi DNA detected"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "First 7 days during rickettsemia (or eschar swab)"
+    unit: "qualitative"
+    loinc_code: null
+    limitations: "Limited availability and cost in peripheral centers."
+    source_id: SRC-ICMR-RICK-2015
+  - test_name: "Weil-Felix OX-K agglutination"
+    purpose: "Legacy probable marker only"
+    expected_findings: "Titer >= 1:80 (ICMR probable criteria)"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "Week 2+"
+    unit: "titer"
+    loinc_code: null
+    limitations: "Low sensitivity and specificity; Indian meta-analysis recommends decommissioning legacy Weil-Felix/single ICTs in favor of IgM ELISA/PCR."
+    source_id: SRC-CAJ-2026
+
+supporting_and_opposing_evidence:
+  - finding: "Characteristic eschar on careful skin-fold exam"
+    direction: supports
+    evidence_strength: high
+    context: "Pathognomonic clinical clue bypassing the 5-day fever threshold in ICMR-DHR guidelines (present in only ~21.4% of Indian cases)"
+    source_id: SRC-ICMR-RICK-2015
+  - finding: "Absence of eschar"
+    direction: does_not_rule_out
+    evidence_strength: high
+    context: "~78.6% of Indian scrub typhus patients lack a documented eschar (C A J et al. 2026)"
+    source_id: SRC-CAJ-2026
+  - finding: "Leukocytosis, mild transaminitis, hypoalbuminemia, ARDS/aseptic meningitis"
+    direction: supports_association
+    evidence_strength: moderate
+    context: "Independently associated with scrub typhus vs other AFIs in South India (Chrispal 2010)"
+    source_id: SRC-CHRISPAL-2010
+
+emergency_warning_signs:
+  danger_signs:
+    - "Hypoxemia / tachypnea / ARDS"
+    - "Altered sensorium / meningoencephalitis"
+    - "Acute kidney injury / oliguria"
+    - "Shock / multi-organ dysfunction syndrome (MODS)"
+  escalation_criteria: "ICMR-DHR mandates immediate empiric doxycycline (100 mg BID) or azithromycin upon clinical suspicion WITHOUT waiting for lab confirmation; escalate organ dysfunction to mnm-sepsis / mnm-meningitis."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Dengue, Leptospirosis, Malaria, Typhoid, Community-acquired pneumonia, Meningitis, Sepsis]
+  evidence_limitations: "No verified LR+/LR- entries yet in likelihood_ratios.yaml (pooled diagnostic accuracy meta-analysis extraction for InBios IgM ELISA & eschar pending)."
+  unknown_or_pending: "Regional Indian IgM ELISA OD cutoff validation."

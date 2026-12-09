@@ -1,0 +1,92 @@
+file_name,location,file_format,size_bytes,rows,columns,missing_values,duplicate_rows,unique_patients,unique_encounters,data_category,processing_stage,uniqueness_note
+Student_Performance_100_Notclean.csv,data sets,csv,5581,105,11,2,5,N/A,N/A,unrelated_non_clinical,raw_unclean,No (unrelated student dataset)
+differential_candidates.csv,data sets,csv,33763528,200000,10,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+differential_candidates.jsonl,data sets,jsonl,76963344,200000,10,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+encounters.csv,data sets,csv,3275203,50000,6,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+lab_results.csv,data sets,csv,5934223,79882,9,0,0,27531,27531,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+lab_results.jsonl,data sets,jsonl,16028803,79882,9,0,0,27531,27531,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+medical_history.csv,data sets,csv,4689660,50000,7,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+medical_history.jsonl,data sets,jsonl,11189560,50000,7,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+medications.csv,data sets,csv,4048441,50000,5,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+medications.jsonl,data sets,jsonl,8148381,50000,5,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+patients.csv,data sets,csv,2133713,50000,6,0,0,50000,N/A,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+patients.jsonl,data sets,jsonl,6933639,50000,6,0,0,50000,N/A,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+provenance.csv,data sets,csv,58898961,440790,8,0,0,50000,N/A,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+provenance.jsonl,data sets,jsonl,109148941,440790,8,0,0,50000,N/A,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+reference_diagnoses.csv,data sets,csv,6067932,50000,6,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+reference_diagnoses.jsonl,data sets,jsonl,12567828,50000,6,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+symptoms_normalized.csv,data sets,csv,42262529,340790,10,139902,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+symptoms_normalized.jsonl,data sets,jsonl,95242696,340790,10,139902,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+timeline.csv,data sets,csv,9089772,100000,6,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+timeline.jsonl,data sets,jsonl,18489702,100000,6,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+vitals.jsonl,data sets,jsonl,12023943,50000,10,0,0,50000,50000,clinical_synthetic_top_copy,raw_normalized_duplicate,Duplicate subset of agentic_dds_normalized_50000
+differential_candidates.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,33763528,200000,10,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+differential_candidates.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,76963344,200000,10,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+encounters.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,3275203,50000,6,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+encounters.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,8175131,50000,6,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+lab_results.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,5934223,79882,9,0,0,27531,27531,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+lab_results.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,16028803,79882,9,0,0,27531,27531,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+medical_history.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,4689660,50000,7,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+medical_history.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,11189560,50000,7,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+medications.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,4048441,50000,5,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+medications.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,8148381,50000,5,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+patients.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,2183712,50000,6,0,0,50000,N/A,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+patients.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,6933639,50000,6,0,0,50000,N/A,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+provenance.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,58898961,440790,8,0,0,50000,N/A,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+provenance.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,109148941,440790,8,0,0,50000,N/A,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+reference_diagnoses.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,6067932,50000,6,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+reference_diagnoses.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,12567828,50000,6,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+symptoms_normalized.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,42262529,340790,10,139902,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+symptoms_normalized.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,95242696,340790,10,139902,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+timeline.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,9089772,100000,6,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+timeline.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,18489702,100000,6,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+vitals.csv,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,csv,3324087,50000,10,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+vitals.jsonl,data sets/agentic_dds_normalized_only_50000_csv_json/agentic_dds_normalized_50000,jsonl,12023943,50000,10,0,0,50000,50000,clinical_synthetic_source,raw_normalized_source,Yes (original 50k synthetic package)
+differential_candidates.csv,data sets/cleaned,csv,47735595,200000,16,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+differential_candidates.jsonl,data sets/cleaned,jsonl,122535305,200000,16,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+encounters.csv,data sets/cleaned,csv,3325204,50000,6,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+encounters.jsonl,data sets/cleaned,jsonl,8775131,50000,6,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+lab_results.csv,data sets/cleaned,csv,11325880,79882,13,0,0,27531,27531,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+lab_results.jsonl,data sets/cleaned,jsonl,29469479,79882,13,0,0,27531,27531,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+medical_history.csv,data sets/cleaned,csv,4739661,50000,7,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+medical_history.jsonl,data sets/cleaned,jsonl,11889560,50000,7,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+medications.csv,data sets/cleaned,csv,4098442,50000,5,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+medications.jsonl,data sets/cleaned,jsonl,8648381,50000,5,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+patients.csv,data sets/cleaned,csv,2133713,50000,6,0,0,50000,N/A,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+patients.jsonl,data sets/cleaned,jsonl,7333639,50000,6,0,0,50000,N/A,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+provenance.csv,data sets/cleaned,csv,59339752,440790,8,0,0,50000,N/A,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+provenance.jsonl,data sets/cleaned,jsonl,116201581,440790,8,0,0,50000,N/A,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+reference_diagnoses.csv,data sets/cleaned,csv,9261067,50000,11,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+reference_diagnoses.jsonl,data sets/cleaned,jsonl,21860881,50000,11,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+symptoms_normalized.csv,data sets/cleaned,csv,56204380,340790,13,145028,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+symptoms_normalized.jsonl,data sets/cleaned,jsonl,140257369,340790,13,145028,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+timeline.csv,data sets/cleaned,csv,9189773,100000,6,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+timeline.jsonl,data sets/cleaned,jsonl,19689702,100000,6,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+vitals.csv,data sets/cleaned,csv,3374088,50000,10,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+vitals.jsonl,data sets/cleaned,jsonl,13023943,50000,10,0,0,50000,50000,clinical_synthetic_full,cleaned_normalised_validated,Yes (canonical full 50k cohort)
+differential_candidates.csv,data sets/cleaned_adult_only,csv,38637356,161868,16,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+differential_candidates.jsonl,data sets/cleaned_adult_only,jsonl,99175698,161868,16,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+encounters.csv,data sets/cleaned_adult_only,csv,2690970,40467,6,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+encounters.jsonl,data sets/cleaned_adult_only,jsonl,7101800,40467,6,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+lab_results.csv,data sets/cleaned_adult_only,csv,9183542,64775,13,0,0,22312,22312,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+lab_results.jsonl,data sets/cleaned_adult_only,jsonl,23895804,64775,13,0,0,22312,22312,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+medical_history.csv,data sets/cleaned_adult_only,csv,3834620,40467,7,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+medical_history.jsonl,data sets/cleaned_adult_only,jsonl,9621300,40467,7,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+medications.csv,data sets/cleaned_adult_only,csv,3316928,40467,5,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+medications.jsonl,data sets/cleaned_adult_only,jsonl,6999364,40467,5,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+patients.csv,data sets/cleaned_adult_only,csv,1729852,40467,6,0,0,40467,N/A,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+patients.jsonl,data sets/cleaned_adult_only,jsonl,5938346,40467,6,0,0,40467,N/A,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+provenance.csv,data sets/cleaned_adult_only,csv,48011642,356607,8,0,0,40467,N/A,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+provenance.jsonl,data sets/cleaned_adult_only,jsonl,94013864,356607,8,0,0,40467,N/A,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+reference_diagnoses.csv,data sets/cleaned_adult_only,csv,7497419,40467,11,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+reference_diagnoses.jsonl,data sets/cleaned_adult_only,jsonl,17694917,40467,11,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+symptoms_normalized.csv,data sets/cleaned_adult_only,csv,45467780,275673,13,117358,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+symptoms_normalized.jsonl,data sets/cleaned_adult_only,jsonl,113460384,275673,13,117358,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+timeline.csv,data sets/cleaned_adult_only,csv,7437686,80934,6,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+timeline.jsonl,data sets/cleaned_adult_only,jsonl,15935685,80934,6,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+vitals.csv,data sets/cleaned_adult_only,csv,2730798,40467,10,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+vitals.jsonl,data sets/cleaned_adult_only,jsonl,10540784,40467,10,0,0,40467,40467,clinical_synthetic_adult,cleaned_adult_only_normalised_validated,Yes (canonical adult cohort)
+conditions_icd10_snomed_mapping.csv,data sets/mappings,csv,7085,20,13,0,0,N/A,N/A,terminology_mapping,mapped_pending_signoff,Yes (Phase 2 mapping catalog)
+labs_loinc_mapping.csv,data sets/mappings,csv,2788,13,10,0,0,N/A,N/A,terminology_mapping,mapped_pending_signoff,Yes (Phase 2 mapping catalog)
+symptoms_snomed_mapping.csv,data sets/mappings,csv,10421,57,9,4,0,N/A,N/A,terminology_mapping,mapped_pending_signoff,Yes (Phase 2 mapping catalog)
+medical_history.csv,docs,csv,4689660,50000,7,0,0,50000,50000,duplicate_reference,raw_normalized_duplicate,Duplicate of data sets/medical_history.csv

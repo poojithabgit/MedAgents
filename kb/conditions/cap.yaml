@@ -1,0 +1,82 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-cap
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: mnm-sepsis
+source_ids: [SRC-IDSA-CAP-2019, SRC-METLAY-1997, SRC-EBELL-2019, SRC-MARCHELLO-2019]
+linked_lr_ids: [lr-0014, lr-0020, lr-0021]
+
+condition_identification:
+  condition_name: "Community-acquired pneumonia (CAP)"
+  standard_terminology:
+    snomed_ct: "385093006"
+    snomed_display: "Community acquired pneumonia (disorder)"
+  definition: "Acute infection of the pulmonary parenchyma acquired outside the hospital setting, typically confirmed by a new radiographic pulmonary infiltrate plus compatible clinical features."
+  classification: "Acute lower respiratory tract bacterial/viral parenchymal infection"
+  icd10_code: "J18.9 (Pneumonia, unspecified)"
+  clinical_context: "Indian outpatient and emergency adult acute fever"
+  adult_population_applicability: "Yes (major cause of acute febrile illness and sepsis in Indian adults)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Fever and chills"
+    - "Cough (productive or dry)"
+    - "Dyspnea / shortness of breath"
+    - "Pleuritic chest pain"
+  important_clinical_signs:
+    - "Tachypnea (RR > 20 breaths/min), tachycardia (HR > 100 bpm), hypoxemia (SpO2 < 92-94%)"
+    - "Focal crackles (rales), bronchial breath sounds, dullness to percussion, egophony"
+  fever_pattern_and_duration: "Acute fever (days 1-7); elderly adults may present atypically with confusion or tachypnea without high fever."
+  disease_progression: "May progress to hypoxemic respiratory failure, parapneumonic effusion/empyema, ARDS, or septic shock."
+  risk_factors:
+    - "Older age (>= 65), COPD/asthma, diabetes, smoking/biomass smoke exposure, chronic kidney/heart disease, immunosuppression"
+  exposures: "Respiratory droplets / community bacterial (S. pneumoniae, atypical, Klebsiella) and viral pathogens"
+  india_epidemiology: "High burden; overlap with pulmonary TB, scrub typhus ARDS, and leptospirosis pulmonary involvement requires careful differential."
+
+laboratory_investigations:
+  - test_name: "Chest radiograph (PA/AP view)"
+    purpose: "Reference standard to confirm parenchymal infiltrate and exclude complications (effusion/cavitation)"
+    expected_findings: "New lobar, segmental, or interstitial infiltrate"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "At presentation when vital signs or chest exam are abnormal (note: imaging is Phase 5 in MedAgents architecture)"
+    unit: "qualitative radiographic report"
+    loinc_code: null
+    limitations: "Early dehydration or neutropenia can reduce initial CXR sensitivity."
+    source_id: SRC-IDSA-CAP-2019
+  - test_name: "Pulse oximetry, CBC, RFT, Blood cultures (if severe/inpatient)"
+    purpose: "Severity assessment (CURB-65 / CRB-65 / SpO2) and microbiological etiology in severe CAP"
+    expected_findings: "Leukocytosis (or leukopenia in severe sepsis), elevated urea/CRP, hypoxemia"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "At presentation"
+    unit: "%, 10*3/uL, mg/dL, mg/L"
+    loinc_code: "6690-2 (WBC), 1988-5 (CRP), 2160-0 (creatinine)"
+    limitations: "Non-specific inflammatory markers; cannot alone differentiate CAP from scrub typhus pneumonitis or TB."
+    source_id: SRC-IDSA-CAP-2019
+
+supporting_and_opposing_evidence:
+  - finding: "Outpatient clinical gestalt (overall clinician impression)"
+    direction: supports
+    evidence_strength: high
+    context: "Summary LR+ 7.7 (95% CI 4.8-11.5), LR- 0.54 (95% CI 0.42-0.65) in Ebell 2019 meta-analysis (16 studies)"
+    source_id: SRC-EBELL-2019
+  - finding: "Completely normal vital signs (normal temp, HR, RR) AND normal lung exam"
+    direction: refutes
+    evidence_strength: high
+    context: "Metlay 1997 JAMA: normal vital signs substantially lower CAP odds (LR- ~0.18 reported in literature synthesis), whereas isolated normal lung exam does not safely exclude CAP (LR- ~0.57)"
+    source_id: SRC-METLAY-1997
+
+emergency_warning_signs:
+  danger_signs:
+    - "SpO2 < 90-92% or severe respiratory distress (RR >= 30)"
+    - "Hypotension (SBP < 90 or DBP <= 60 mmHg)"
+    - "Acute confusion / altered mental status"
+    - "Multilobar infiltrates or septic shock"
+  escalation_criteria: "Escalate immediately to mnm-sepsis / inpatient ICU evaluation for CRB-65 >= 2, hypoxemia, or hypotension."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Tuberculosis, Scrub typhus, Acute bronchitis, Viral URI/Influenza, Leptospirosis, Sepsis]
+  evidence_limitations: "Individual vital sign & auscultation LRs from Metlay 1997 tables require full-text extraction (stored null); studies are predominantly Western outpatient cohorts."
+  unknown_or_pending: "Indian adult CAP vs pulmonary TB & scrub typhus pneumonitis discriminative LRs."

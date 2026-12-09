@@ -1,0 +1,98 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-leptospirosis
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: mnm-sepsis
+source_ids: [SRC-NCDC-LEPTO-2015, SRC-SIGNORINI-2013, SRC-CHRISPAL-2010, SRC-GUPTA-LEPTO-2026, SRC-CLEMENTE-2026, SRC-KIRABO-2026]
+linked_lr_ids: [lr-0007, lr-0027, lr-0028]
+
+condition_identification:
+  condition_name: "Leptospirosis"
+  standard_terminology:
+    snomed_ct: "77386006"
+    snomed_display: "Leptospirosis (disorder)"
+  definition: "Zoonotic spirochetal bacterial infection caused by pathogenic Leptospira species acquired via contact with water/soil contaminated by infected animal (especially rodent) urine."
+  classification: "Zoonotic bacterial acute febrile illness (anicteric vs severe icterohemorrhagic / Weil syndrome)"
+  icd10_code: "A27.9 (A27.0 Weil disease)"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever"
+  adult_population_applicability: "Yes (coastal, flood-prone, and agricultural regions of India)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Abrupt fever with rigors"
+    - "Severe headache and myalgia (prominently calf and lumbar muscle pain)"
+    - "Prostration, nausea, vomiting"
+  important_clinical_signs:
+    - "Conjunctival suffusion (without purulent discharge)"
+    - "Calf muscle tenderness"
+    - "Jaundice (in severe / icteric disease)"
+    - "Oliguria / hemorrhagic manifestations (hemoptysis, petechiae)"
+  fever_pattern_and_duration: "Biphasic or continuous acute fever (acute leptospiremic phase days 1-7, immune phase week 2)."
+  disease_progression: "Anicteric self-limiting illness in majority vs severe Weil syndrome (jaundice + AKI + pulmonary hemorrhage + myocarditis/shock)."
+  risk_factors:
+    - "Floodwater or stagnant waterlogging exposure"
+    - "Paddy field / agricultural work, sanitation workers, veterinarians"
+  exposures: "Monsoon/post-monsoon waterlogging in Kerala, Gujarat, Maharashtra, Tamil Nadu, Karnataka, Andaman & Nicobar Islands, and flood-affected districts"
+  india_epidemiology: "3.0% of hospitalized adult AFI in South India cohort (Chrispal 2010); major monsoon/flood spikes tracked under NCDC PPCL."
+
+laboratory_investigations:
+  - test_name: "Leptospira IgM ELISA"
+    purpose: "Primary screening test in peripheral/hospital labs per NCDC PPCL"
+    expected_findings: "Positive IgM antibodies (typically from days 5-7 onward)"
+    sensitivity: 0.779
+    specificity: 0.913
+    timing_and_stage: "Accuracy improves in late acute/convalescent phase (Signorini 2013: pooled sens 77.9%, spec 91.3%, AUC 0.964)"
+    unit: "qualitative / units"
+    loinc_code: null
+    limitations: "Negative acute-phase ELISA (< day 7) does NOT rule out leptospirosis; requires convalescent serum or PCR."
+    source_id: SRC-SIGNORINI-2013
+  - test_name: "Microscopic Agglutination Test (MAT)"
+    purpose: "Reference serological confirmation"
+    expected_findings: "Fourfold rise in titer between acute and convalescent sera (10-14 days apart) or high single titer with clinical syndrome"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "Reference lab only; poor early sensitivity (< 7 days)"
+    unit: "titer"
+    loinc_code: null
+    limitations: "Requires live serovar panels in reference centers; retrospective confirmation only."
+    source_id: SRC-NCDC-LEPTO-2015
+  - test_name: "RFT (Creatinine, Urea), LFT (Bilirubin, AST/ALT), CBC"
+    purpose: "Assess organ dysfunction (AKI, hyperbilirubinemia, thrombocytopenia)"
+    expected_findings: "Elevated creatinine/bilirubin, mild transaminitis, thrombocytopenia"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "At presentation and serially in hospitalized patients"
+    unit: "mg/dL, U/L, 10*3/uL"
+    loinc_code: "2160-0 (creatinine), 777-3 (platelets)"
+    limitations: "Non-specific; overlaps with severe malaria and scrub typhus."
+    source_id: SRC-NCDC-LEPTO-2015
+
+supporting_and_opposing_evidence:
+  - finding: "Leptospira IgM ELISA positive"
+    direction: supports
+    evidence_strength: high
+    context: "Pooled specificity 91.3% (Signorini 2013); confirm with MAT if cross-reactivity suspected"
+    source_id: SRC-SIGNORINI-2013
+  - finding: "Leptospira IgM ELISA negative in week 1"
+    direction: does_not_rule_out
+    evidence_strength: high
+    context: "Antibodies may not have seroconverted yet; repeat in convalescent phase or perform PCR"
+    source_id: SRC-SIGNORINI-2013
+  - finding: "Floodwater/paddy exposure + conjunctival suffusion + calf tenderness"
+    direction: supports_association
+    evidence_strength: moderate
+    context: "NCDC suspected case criteria (not yet quantified as formal LRs)"
+    source_id: SRC-NCDC-LEPTO-2015
+
+emergency_warning_signs:
+  danger_signs:
+    - "Jaundice with acute kidney injury (oliguria/anuria, rising creatinine)"
+    - "Pulmonary hemorrhage / hemoptysis / dyspnea / hypoxemia"
+    - "Hypotension / shock / altered sensorium"
+  escalation_criteria: "Immediate parenteral penicillin/ceftriaxone per NCDC PPCL and escalation to mnm-sepsis if organ failure present."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Dengue, Scrub typhus, Severe malaria, Typhoid, Viral hepatitis, Sepsis]
+  evidence_limitations: "Clinical sign LRs (conjunctival suffusion, calf tenderness) and MAT pooled Indian LRs are unavailable (stored null)."
+  unknown_or_pending: "Regional serovar panels and early-phase PCR access."

@@ -1,0 +1,59 @@
+"""MedAgents Bayesian Reasoning Engine (P1-3)."""
+
+from src.reasoning.bayes import (
+    clip_lr,
+    log_odds_to_odds,
+    log_odds_to_prob,
+    normalize_posteriors,
+    prob_to_log_odds,
+    prob_to_odds,
+    validate_lr,
+    validate_probability,
+)
+from src.reasoning.engine import BayesianReasoningEngine
+from src.reasoning.kb import KnowledgeBase
+from src.reasoning.models import (
+    BayesianCohortResult,
+    BayesianConditionResult,
+    CalculationStep,
+    ConditionDefinition,
+    EvidenceDirection,
+    ExcludedEvidenceItem,
+    ExclusionReason,
+    IllnessDayWindow,
+    KBLikelihoodRatio,
+    NormalizationMode,
+    PriorEntry,
+    ReasoningStatus,
+    SourceCitationSummary,
+    SourceMetadata,
+    UsedEvidenceItem,
+)
+
+__all__ = [
+    "BayesianCohortResult",
+    "BayesianConditionResult",
+    "BayesianReasoningEngine",
+    "CalculationStep",
+    "ConditionDefinition",
+    "EvidenceDirection",
+    "ExcludedEvidenceItem",
+    "ExclusionReason",
+    "IllnessDayWindow",
+    "KBLikelihoodRatio",
+    "KnowledgeBase",
+    "NormalizationMode",
+    "PriorEntry",
+    "ReasoningStatus",
+    "SourceCitationSummary",
+    "SourceMetadata",
+    "UsedEvidenceItem",
+    "clip_lr",
+    "log_odds_to_odds",
+    "log_odds_to_prob",
+    "normalize_posteriors",
+    "prob_to_log_odds",
+    "prob_to_odds",
+    "validate_lr",
+    "validate_probability",
+]

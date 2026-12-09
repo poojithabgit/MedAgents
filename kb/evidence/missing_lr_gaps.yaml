@@ -1,0 +1,126 @@
+# Missing or Unverified Likelihood Ratios (Explicit Null Gap Tracking)
+# Updated after Task 3.1 Europe PMC Follow-Up (2026-12-03/04).
+# Every entry below represents a clinically relevant finding/test for Indian adult acute fever
+# where an exact, context-appropriate published LR+/LR- was NOT retrieved or verified.
+# Values are explicitly null and MUST NOT be fabricated or guessed.
+
+gaps:
+  - condition: "Dengue"
+    resolved_in_task_3_1:
+      - "lr-0030: Dengue NS1 ELISA vs RT-PCR (Masood 2026, n=50, sens 0.8974, spec 0.8181; supplements lr-0001 Zhang 2015)"
+    missing_lrs:
+      - finding: "CBC findings (thrombocytopenia <100,000/uL, leukopenia <4,000/uL, rising hematocrit, combined CBC pattern) in Indian adult AUF"
+        lr_positive: null
+        lr_negative: null
+        reason: "Task 3.1 retrieved NLR meta-analysis (Cabanillas-Lazo 2026, dengue vs COVID-19 comparator only) and Mangalore HLH screening (Kuttykandathil 2025); pooled adult Indian AUF diagnostic accuracy for leukopenia + thrombocytopenia vs other tropical fevers requires primary diagnostic 2x2 extraction."
+      - finding: "Retro-orbital pain, myalgia, rash, tourniquet test, Dengue IgM ELISA time-stratified LR+/LR-"
+        lr_positive: null
+        lr_negative: null
+        reason: "Illustrative numbers in docs/WORKED-EXAMPLE.md remain placeholder examples; pooled Indian adult LR+/LR- not yet verified."
+
+  - condition: "Malaria"
+    resolved_in_task_3_1: []
+    missing_lrs:
+      - finding: "Rigors/chills, splenomegaly, thrombocytopenia, periodic fever pattern in Indian adults"
+        lr_positive: null
+        lr_negative: null
+        reason: "Clinical feature LRs vary strongly by endemicity and P. vivax vs P. falciparum co-circulation; Morch 2017 provides Indian proportion data (17%), not symptom LRs."
+
+  - condition: "Typhoid fever"
+    resolved_in_task_3_1: []
+    missing_lrs:
+      - finding: "Step-ladder fever, relative bradycardia, rose spots, loose stools, Widal single-sample titer >= 1:160"
+        lr_positive: null
+        lr_negative: null
+        reason: "Cochrane Wijedoru 2017 evaluated RDTs (lr-0005/lr-0006); Widal and clinical sign LRs remain unverified/unstandardized."
+
+  - condition: "Scrub typhus"
+    resolved_in_task_3_1:
+      - "lr-0029: InBios Scrub Typhus Detect IgM Rapid Test in Indian prospective acute fever (Punekar 2024, sens 0.964, spec 0.946 vs InBios IgM ELISA)"
+    missing_lrs:
+      - finding: "Eschar presence/absence LR+/LR- in Indian adult AUFI"
+        lr_positive: null
+        lr_negative: null
+        reason: "Indian cohorts confirm eschar prevalence ~19%-21.4% (Dehankar 2026: 19%; C A J 2026: 21.4%) and strong association (Joseph 2025), but pooled 2x2 LR+/LR- against composite IFA/PCR in unselected Indian AUFI is not yet extracted."
+      - finding: "Scrub typhus IgM ELISA pooled sensitivity/specificity/LRs against IFA/PCR reference standard & commercial ICT harmonization"
+        lr_positive: null
+        lr_negative: null
+        reason: "Severe kit-to-kit divergence observed in India (Joseph 2025 Delhi ICT sens 22.2% vs Punekar 2024 InBios 96.4% vs Dehankar 2026 SD Bioline 98% against ELISA); pooled IgM ELISA vs IFA/PCR accuracy requires full-text Saraswati/Blacksell extraction."
+
+  - condition: "Leptospirosis"
+    resolved_in_task_3_1:
+      - "lr-0027: Conjunctival suffusion + icterus + AKI clinical score >=2 (Gupta 2026, sens 0.688, spec 0.824, AUC 0.801)"
+      - "lr-0028: Commercial leptospirosis rapid test vs MAT/qPCR (Clemente 2026, sens 0.427, spec 0.827; Kirabo 2026 failure caveat)"
+    missing_lrs:
+      - finding: "Individual clinical signs (conjunctival suffusion alone, calf tenderness, paddy/floodwater exposure) and acute vs paired MAT sensitivity/specificity/LRs"
+        lr_positive: null
+        lr_negative: null
+        reason: "Gupta 2026 evaluated a 3-variable composite score against IgM ELISA; individual sign LRs and pooled MAT LRs in Indian adult AUF remain unextracted (stored null)."
+
+  - condition: "Urinary tract infection (UTI)"
+    resolved_in_task_3_1:
+      - "lr-0022 & lr-0023: Urine dipstick nitrite/LE thresholds in older adults (Baart 2026, LR+ 2.3 and 3.4)"
+      - "lr-0024: Pathological urinalysis sensitivity/specificity (Cohen 2026, sens 0.928, spec 0.515)"
+    missing_lrs:
+      - finding: "Urine dipstick & symptom LRs in Indian febrile adults (young/middle-aged adults, men, pyelonephritis)"
+        lr_positive: null
+        lr_negative: null
+        reason: "Bent 2002 studied Western women with cystitis; Baart 2026 studied European older adults >=60y; Cohen 2026 was retrospective non-Indian; Arokiadas 2026 Tamil Nadu was pediatric (excluded)."
+
+  - condition: "Community-acquired pneumonia (CAP)"
+    resolved_in_task_3_1:
+      - "lr-0020 & lr-0021: Normal vital signs (LR- 0.24) and normal vitals + normal lung exam (LR- 0.10) rule-out heuristics (Marchello 2019)"
+    missing_lrs:
+      - finding: "Individual physical exam signs (crackles, bronchial breath sounds, egophony, tachypnea alone) and Indian adult CAP vs TB/scrub typhus discrimination"
+        lr_positive: null
+        lr_negative: null
+        reason: "Marchello 2019 provides composite rule-out LR-; individual sign LRs from Metlay 1997 full-text tables and Indian CAP cohorts remain unextracted."
+
+  - condition: "Tuberculosis (TB)"
+    resolved_in_task_3_1: []
+    missing_lrs:
+      - finding: "Prolonged fever > 2 weeks, cough >= 2 weeks, night sweats, weight loss, CXR LRs in Indian adults"
+        lr_positive: null
+        lr_negative: null
+        reason: "Zifodya 2021 and Horne 2026 provide Xpert Ultra and smear accuracy; symptom screening LRs require WHO/NTEP screening review extraction."
+
+  - condition: "Viral fever"
+    resolved_in_task_3_1: []
+    missing_lrs:
+      - finding: "All clinical findings & exclusion criteria"
+        lr_positive: null
+        lr_negative: null
+        reason: "Diagnosis of exclusion (Subramanyam 2020); no published diagnostic LRs exist."
+
+  - condition: "Sepsis"
+    resolved_in_task_3_1:
+      - "lr-0025 & lr-0026: ED qSOFA (sens 0.41, spec 0.88) and SOFA (sens 0.89, spec 0.69) mortality accuracy (Pospisil 2026)"
+    missing_lrs:
+      - finding: "Lactate >= 2 mmol/L, procalcitonin, and NEWS2 LRs specifically for Indian tropical sepsis in ED"
+        lr_positive: null
+        lr_negative: null
+        reason: "Pospisil 2026 reports NEWS 24h AUROC 0.88 without pooled 2x2 LRs in abstract; Indian tropical-sepsis validation pending."
+
+  - condition: "Meningitis"
+    resolved_in_task_3_1: []
+    missing_lrs:
+      - finding: "Neck stiffness (nuchal rigidity), Kernig sign, Brudzinski sign, altered mental status, CSF pleocytosis LRs"
+        lr_positive: null
+        lr_negative: null
+        reason: "Brouwer query returned 0 hits; Attia 1999 remains the primary verified source (jolt LR+ 2.2) with Kernig/Brudzinski gaps."
+
+  - condition: "Severe malaria"
+    resolved_in_task_3_1: []
+    missing_lrs:
+      - finding: "WHO severe malaria clinical & lab criteria LRs"
+        lr_positive: null
+        lr_negative: null
+        reason: "Defined by deterministic WHO diagnostic criteria rather than probabilistic LRs."
+
+  - condition: "Severe dengue"
+    resolved_in_task_3_1: []
+    missing_lrs:
+      - finding: "WHO 2009 warning signs predicting severe dengue progression (adult LRs)"
+        lr_positive: null
+        lr_negative: null
+        reason: "Shahsavand Davoudi 2025 reports ultrasound GBWT OR 2.35 (association, not LR); Iramain 2026 ferritin was pediatric (excluded); adult warning-sign LRs remain unextracted."

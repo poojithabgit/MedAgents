@@ -1,0 +1,81 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-uti
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: mnm-sepsis
+source_ids: [SRC-BENT-2002, SRC-BAART-2026, SRC-COHEN-2026]
+linked_lr_ids: [lr-0008, lr-0009, lr-0010, lr-0011, lr-0012, lr-0013, lr-0022, lr-0023, lr-0024]
+
+condition_identification:
+  condition_name: "Urinary tract infection (UTI / Pyelonephritis)"
+  standard_terminology:
+    snomed_ct: "68566005"
+    snomed_display: "Urinary tract infectious disease (disorder)"
+  definition: "Bacterial infection of the lower urinary tract (cystitis) or upper urinary tract/renal parenchyma (pyelonephritis, more commonly presenting with fever)."
+  classification: "Localized bacterial infection (uncomplicated vs complicated / febrile pyelonephritis)"
+  icd10_code: "N39.0 (UTI, site not specified) / N10 (Acute pyelonephritis)"
+  clinical_context: "Indian outpatient and emergency adult acute fever (note: fever suggests upper UTI/pyelonephritis or urosepsis)"
+  adult_population_applicability: "Yes (Bent 2002 LRs studied in women; febrile/male/complicated UTI in India requires clinical review)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Dysuria, urinary frequency, urgency"
+    - "Fever with chills/rigors (especially pyelonephritis)"
+    - "Flank or low back pain, nausea/vomiting"
+  important_clinical_signs:
+    - "Costovertebral angle (CVA) tenderness"
+    - "Suprapubic tenderness"
+    - "Absence of vaginal discharge/irritation (increases UTI probability in women)"
+  fever_pattern_and_duration: "Acute fever with urinary symptoms suggests upper tract involvement (pyelonephritis) rather than simple cystitis."
+  disease_progression: "Can progress to emphysematous pyelonephritis (especially in diabetics in India), renal abscess, or urosepsis."
+  risk_factors:
+    - "Female anatomy, diabetes mellitus, urinary obstruction/stones, catheterization, pregnancy"
+  exposures: "Community or healthcare-associated Enterobacterales (especially E. coli, ESBL-producing strains in India)"
+  india_epidemiology: "High community prevalence; significant ESBL/fluoroquinolone resistance requires local culture-guided de-escalation."
+
+laboratory_investigations:
+  - test_name: "Urine dipstick (leukocyte esterase & nitrite)"
+    purpose: "Rapid bedside screening for pyuria and bacteriuria"
+    expected_findings: "Positive leukocyte esterase and/or nitrite"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "At presentation; negative dipstick does NOT reliably rule out UTI when symptoms are present (Bent 2002)"
+    unit: "qualitative (UCUM 1)"
+    loinc_code: "5799-2 (leukocyte esterase), 5802-4 (nitrite)"
+    limitations: "Nitrite misses non-nitrate-reducing organisms (Enterococcus, Staphylococcus); dipstick LRs for Indian febrile adults not yet extracted."
+    source_id: SRC-BENT-2002
+  - test_name: "Urine microscopy & culture with antimicrobial susceptibility"
+    purpose: "Definitive diagnosis and resistance-guided antibiotic therapy"
+    expected_findings: "Significant bacteriuria (>= 10^5 CFU/mL or >= 10^3-10^4 in symptomatic acute pyelonephritis) + pyuria"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "Before starting antibiotics in all febrile/complicated UTIs"
+    unit: "CFU/mL"
+    loinc_code: null
+    limitations: "48-hour turnaround; contamination if improper midstream clean-catch."
+    source_id: SRC-BENT-2002
+
+supporting_and_opposing_evidence:
+  - finding: "Dysuria (LR+ 1.5, LR- 0.5), urinary frequency (LR+ 1.8), hematuria (LR+ 2.0), back pain (LR+ 1.6), CVA tenderness (LR+ 1.7)"
+    direction: supports
+    evidence_strength: high
+    context: "JAMA Rational Clinical Examination pooled LRs in women (Bent 2002); combined dysuria + frequency without vaginal discharge/irritation has LR+ 24.6"
+    source_id: SRC-BENT-2002
+  - finding: "History of vaginal discharge (LR 0.3) or vaginal irritation (LR 0.2)"
+    direction: refutes
+    evidence_strength: high
+    context: "Points toward vaginitis/cervicitis rather than uncomplicated UTI (Bent 2002)"
+    source_id: SRC-BENT-2002
+
+emergency_warning_signs:
+  danger_signs:
+    - "Hypotension, tachycardia, tachypnea, altered sensorium (urosepsis)"
+    - "Persistent high fever/vomiting unable to tolerate oral intake"
+    - "Suspected obstructive uropathy / stone with fever (urological emergency)"
+  escalation_criteria: "Escalate immediately to mnm-sepsis if qSOFA/SIRS/hypotension or obstructive pyelonephritis present."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Dengue, Typhoid, Pelvic inflammatory disease, Acute appendicitis, Sepsis]
+  evidence_limitations: "Bent 2002 studied uncomplicated cystitis in Western women; LRs for febrile pyelonephritis, male patients, and Indian ESBL settings are not verified in that review."
+  unknown_or_pending: "Dipstick and urine microscopy LRs specifically in febrile Indian adults."

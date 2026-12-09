@@ -1,0 +1,101 @@
+# Must-Not-Miss Conditions — Adult Acute Undifferentiated Fever (India OPD / ED)
+# Architecture Rule P5: Dangerous diagnoses are NEVER dropped until explicitly ruled out.
+# Review Status: SOURCE_VERIFIED / NEEDS_CLINICAL_REVIEW (thresholds require Clinical Lead sign-off)
+
+version: "kb-0.1"
+presenting_complaint: "acute_undifferentiated_fever_adult"
+review_status: "NEEDS_CLINICAL_REVIEW"
+
+conditions:
+  - id: mnm-sepsis
+    name: "Sepsis / Septic shock"
+    snomed_code: "91302008"
+    icd10_code: "A41.9"
+    why_dangerous: "Rapid progression to multi-organ failure, refractory shock, and high short-term mortality if broad-spectrum antimicrobials and resuscitation are delayed."
+    red_flag_findings:
+      - "Hypotension (SBP < 90 mmHg or MAP < 65 mmHg)"
+      - "Tachypnea (RR >= 22 breaths/min)"
+      - "Altered mental status / acute confusion (GCS < 15)"
+      - "Hypoxemia (SpO2 < 92% on room air) or mottled/cold extremities"
+      - "Oliguria / acute kidney injury"
+      - "Elevated serum lactate (>= 2.0 mmol/L)"
+    rule_out_criteria:
+      - "Normal perfusion, normal mental status, normal respiratory rate, and no organ dysfunction (SOFA/qSOFA/NEWS2 low risk) PLUS clinician confirmation."
+      - "Note (SSC 2021 & Fernando 2018): A negative qSOFA (< 2) MUST NOT alone rule out sepsis (non-ICU sensitivity only 51.2%)."
+    immediate_rule_out_or_workup:
+      - "Immediate vital signs + NEWS2/SIRS/organ dysfunction assessment"
+      - "Serum lactate, CBC, RFT, LFT, blood cultures (before antimicrobials if no delay)"
+      - "Urgent senior clinician review and empiric resuscitation/antimicrobial protocol"
+    alert_threshold_p_calibrated: null
+    alert_threshold_note: "Threshold must be set by Clinical Lead prior to Phase 1 engine activation."
+    escalation_action: "IMMEDIATE_EMERGENCY_CLINICIAN_NOTIFICATION"
+    sources: ["SRC-SSC-2021", "SRC-FERNANDO-2018"]
+
+  - id: mnm-meningitis
+    name: "Acute bacterial meningitis / meningoencephalitis"
+    snomed_code: "7180009"
+    icd10_code: "G00.9"
+    why_dangerous: "Medical emergency with high mortality and permanent neurological disability if empiric IV antibiotics/dexamethasone are delayed."
+    red_flag_findings:
+      - "Neck stiffness (nuchal rigidity)"
+      - "Altered mental status / GCS < 15 / lethargy"
+      - "New-onset seizures"
+      - "Severe headache with photophobia or petechial/purpuric rash"
+      - "Focal neurological deficit"
+    rule_out_criteria:
+      - "Absence of ALL three core findings (fever, neck stiffness, altered mental status) has 99-100% sensitivity in Attia 1999; however, in febrile patients, meningitis remains active until neck stiffness and sensorium are confirmed absent AND clinician rules out CNS infection (or CSF/LP is negative)."
+      - "Negative jolt accentuation MUST NOT rule out meningitis alone."
+    immediate_rule_out_or_workup:
+      - "Urgent neurological & meningeal examination"
+      - "Blood cultures + CT head (if focal deficit/papilledema/immunocompromised/seizure) followed by lumbar puncture (CSF cell count, protein, glucose, Gram stain, culture/PCR)"
+      - "Do not delay empiric antibiotics for imaging/LP"
+    alert_threshold_p_calibrated: null
+    alert_threshold_note: "Threshold must be set by Clinical Lead prior to Phase 1 engine activation."
+    escalation_action: "IMMEDIATE_EMERGENCY_CLINICIAN_NOTIFICATION"
+    sources: ["SRC-ATTIA-1999"]
+
+  - id: mnm-severe-malaria
+    name: "Severe malaria (esp. Plasmodium falciparum)"
+    snomed_code: "16532000"
+    icd10_code: "B50.0"
+    why_dangerous: "Cerebral malaria, severe anemia, hypoglycemia, metabolic acidosis, acute kidney injury, ARDS, and rapid fatality."
+    red_flag_findings:
+      - "Impaired consciousness (GCS < 11 in adults) or multiple convulsions (>2 in 24h)"
+      - "Prostration (unable to sit/stand/walk unassisted)"
+      - "Acidotic (deep/labored) breathing or pulmonary edema / SpO2 < 92%"
+      - "Shock (SBP < 70-80 mmHg in adults with cold extremities)"
+      - "Spontaneous bleeding / DIC or macroscopic hemoglobinuria"
+      - "Clinical jaundice (bilirubin > 3 mg/dL) with parasitemia"
+      - "Severe anemia (Hb < 7 g/dL in adults with >10,000/uL), hypoglycemia (< 40 mg/dL), creatinine > 3 mg/dL, or hyperparasitemia (> 10%)"
+    rule_out_criteria:
+      - "Negative malaria RDT (Pf/Pv) AND negative peripheral blood smear (thick & thin) in low-suspicion setting, OR absence of malaria parasitemia + absence of WHO severe criteria, confirmed by clinician."
+    immediate_rule_out_or_workup:
+      - "STAT Malaria RDT (HRP2/pLDH) + thick and thin peripheral blood smear (parasite species & count)"
+      - "Blood glucose, CBC, RFT (creatinine), LFT (bilirubin), venous blood gas/lactate"
+      - "Urgent IV artesunate protocol per WHO/NVBDCP if confirmed or strongly suspected"
+    alert_threshold_p_calibrated: null
+    alert_threshold_note: "Threshold must be set by Clinical Lead prior to Phase 1 engine activation."
+    escalation_action: "IMMEDIATE_EMERGENCY_CLINICIAN_NOTIFICATION"
+    sources: ["SRC-WHO-MAL-2023", "SRC-LI-2017", "SRC-AGARWAL-2020"]
+
+  - id: mnm-severe-dengue
+    name: "Severe dengue (plasma leakage, shock, hemorrhage, organ impairment)"
+    snomed_code: "20927009"
+    icd10_code: "A97.2"
+    why_dangerous: "Critical-phase capillary plasma leakage (typically days 3-7 around defervescence) can cause rapid hypovolemic shock, massive hemorrhage, and multi-organ failure."
+    red_flag_findings:
+      - "WHO 2009 Warning Signs: severe abdominal pain or tenderness, persistent vomiting, clinical fluid accumulation (ascites/pleural effusion), mucosal bleeding, lethargy/restlessness, hepatomegaly > 2 cm, rising hematocrit with rapid platelet drop"
+      - "Severe plasma leakage leading to dengue shock syndrome (narrow pulse pressure <= 20 mmHg, hypotension, cold clammy skin) or respiratory distress"
+      - "Severe bleeding (GI/vaginal/CNS)"
+      - "Severe organ impairment (AST or ALT >= 1000 U/L, impaired consciousness, myocarditis/AKI)"
+    rule_out_criteria:
+      - "Confirmed negative dengue testing (NS1/IgM/PCR appropriate for day of illness) OR alternative confirmed diagnosis + absence of WHO warning signs/shock/hemorrhage + clinician sign-off."
+    immediate_rule_out_or_workup:
+      - "STAT vital signs including pulse pressure and postural BP"
+      - "Serial CBC (platelets AND hematocrit) + LFT (AST/ALT)"
+      - "Dengue NS1 (days 1-5) and/or Dengue IgM (day >= 4-5)"
+      - "Immediate inpatient admission/monitoring for IV fluid resuscitation if any warning sign or shock present"
+    alert_threshold_p_calibrated: null
+    alert_threshold_note: "Threshold must be set by Clinical Lead prior to Phase 1 engine activation."
+    escalation_action: "IMMEDIATE_EMERGENCY_CLINICIAN_NOTIFICATION"
+    sources: ["SRC-WHO-DEN-2009", "SRC-ZHANG-2015", "SRC-SASCH-2026"]

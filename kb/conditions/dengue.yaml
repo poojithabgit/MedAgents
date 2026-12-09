@@ -1,0 +1,103 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-dengue
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: mnm-severe-dengue
+source_ids: [SRC-WHO-DEN-2009, SRC-ZHANG-2015, SRC-SASCH-2026, SRC-CHRISPAL-2010, SRC-MASOOD-2026]
+linked_lr_ids: [lr-0001, lr-0030]
+
+condition_identification:
+  condition_name: "Dengue"
+  standard_terminology:
+    snomed_ct: "38362002"
+    snomed_display: "Dengue (disorder)"
+  definition: "Acute mosquito-borne flavivirus infection caused by Dengue virus serotypes DENV-1 to DENV-4 transmitted by Aedes aegypti/albopictus."
+  classification: "Viral hemorrhagic / vector-borne acute febrile illness (WHO 2009: Dengue without warning signs, Dengue with warning signs, Severe Dengue)"
+  icd10_code: "A97.0 / A97.1"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever"
+  adult_population_applicability: "Yes (high adult burden across urban and semi-urban India)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Acute high-grade fever"
+    - "Headache and retro-orbital pain"
+    - "Myalgia and arthralgia"
+    - "Nausea, vomiting, anorexia"
+    - "Maculopapular or petechial rash"
+  important_clinical_signs:
+    - "Positive tourniquet test / petechiae"
+    - "Flushing or skin rash"
+    - "Hepatomegaly (> 2 cm) or abdominal tenderness (warning sign)"
+  fever_pattern_and_duration: "Abrupt onset febrile phase typically lasting 2-7 days, followed by critical defervescence window (days 3-7)."
+  disease_progression: "Febrile phase (days 1-3/4) -> Critical phase around defervescence (days 3-7, risk of plasma leakage/hemoconcentration) -> Recovery phase."
+  risk_factors:
+    - "Prior heterotypic dengue infection (risk factor for secondary severe dengue)"
+    - "Comorbidities (diabetes, hypertension, renal disease, pregnancy, elderly)"
+  exposures: "Urban/semi-urban stagnant water, daytime Aedes mosquito bites"
+  india_epidemiology: "Major seasonal surges during monsoon and post-monsoon (July-November); 7.0% of hospitalized adult AFI in South India tertiary cohort (Chrispal 2010)."
+
+laboratory_investigations:
+  - test_name: "Dengue NS1 antigen (ELISA / RDT)"
+    purpose: "Early acute viral antigen detection"
+    expected_findings: "Positive in acute viremic phase"
+    sensitivity: 0.66
+    specificity: 0.979
+    timing_and_stage: "Days 1-5 of illness (sensitivity drops in secondary infection & after day 5)"
+    unit: "qualitative"
+    loinc_code: "75377-2 (requires NRCeS/LOINC verification)"
+    limitations: "Negative NS1 does not rule out dengue, especially after day 5 or in secondary infection (Zhang 2015: pooled sens 66%, spec 97.9%; Saschenbrecker 2026: 90.5% d1-6 -> 0% d13-19)."
+    source_id: SRC-ZHANG-2015
+  - test_name: "Anti-Dengue IgM ELISA"
+    purpose: "Acute-to-convalescent antibody detection"
+    expected_findings: "Positive from day 4-5 onward"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "Day >= 4-5 (Saschenbrecker 2026: 33.3% d1-6, 85.0% d4-9; combined NS1+IgM 100% acute sensitivity in small cohort)"
+    unit: "qualitative / index"
+    loinc_code: null
+    limitations: "Low early sensitivity (days 1-3); flavivirus cross-reactivity."
+    source_id: SRC-SASCH-2026
+  - test_name: "Complete Blood Count (Platelets, WBC, Hematocrit)"
+    purpose: "Supportive pattern & critical plasma-leakage monitoring"
+    expected_findings: "Leukopenia, moderate-to-severe thrombocytopenia, rising hematocrit (>= 20% above baseline)"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "Serial monitoring especially days 3-7"
+    unit: "10*3/uL (platelets, WBC), % (hematocrit)"
+    loinc_code: "777-3 (platelets), 6690-2 (WBC)"
+    limitations: "Thrombocytopenia overlaps with malaria, scrub typhus, leptospirosis, sepsis (Chrispal 2010)."
+    source_id: SRC-WHO-DEN-2009
+
+supporting_and_opposing_evidence:
+  - finding: "Dengue NS1 antigen positive"
+    direction: supports
+    evidence_strength: high
+    context: "Early acute phase (days 1-6)"
+    source_id: SRC-ZHANG-2015
+  - finding: "Dengue NS1 antigen negative after day 5"
+    direction: does_not_rule_out
+    evidence_strength: high
+    context: "NS1 sensitivity declines rapidly after day 5 and in secondary dengue; test IgM"
+    source_id: SRC-SASCH-2026
+  - finding: "Rash, overt bleeding, normal/low WBC, thrombocytopenia, elevated transaminases"
+    direction: supports_association
+    evidence_strength: moderate
+    context: "Clinical association in South Indian adult AFI cohort (not a calibrated LR)"
+    source_id: SRC-CHRISPAL-2010
+
+emergency_warning_signs:
+  danger_signs:
+    - "Abdominal pain or tenderness"
+    - "Persistent vomiting"
+    - "Clinical fluid accumulation (ascites, pleural effusion)"
+    - "Mucosal bleeding"
+    - "Lethargy or restlessness"
+    - "Hepatomegaly > 2 cm"
+    - "Increasing hematocrit with rapid drop in platelets"
+  escalation_criteria: "Presence of ANY WHO 2009 warning sign triggers immediate escalation to mnm-severe-dengue pathway and inpatient monitoring."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Malaria, Scrub typhus, Leptospirosis, Typhoid, Chikungunya, Viral fever, Sepsis]
+  evidence_limitations: "Individual symptom and CBC likelihood ratios for adult Indian AUF are not yet verified from pooled diagnostic accuracy studies (stored null in missing_lr_gaps.yaml)."
+  unknown_or_pending: "Indian regional seasonal priors and symptom-level LR+/LR- require local hospital validation."

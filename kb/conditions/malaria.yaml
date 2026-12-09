@@ -1,0 +1,99 @@
+# MedAgents Fever Knowledge Base — Condition Record
+condition_id: cond-malaria
+review_status: NEEDS_CLINICAL_REVIEW
+is_must_not_miss: false
+must_not_miss_escalation_ref: mnm-severe-malaria
+source_ids: [SRC-WHO-MAL-2023, SRC-AGARWAL-2020, SRC-LI-2017, SRC-ABBA-2011, SRC-CHRISPAL-2010]
+linked_lr_ids: [lr-0002, lr-0003, lr-0004]
+
+condition_identification:
+  condition_name: "Malaria (uncomplicated)"
+  standard_terminology:
+    snomed_ct: "61462000"
+    snomed_display: "Malaria (disorder)"
+  definition: "Protozoan infection of red blood cells caused by Plasmodium species (primarily P. vivax and P. falciparum in India), transmitted by female Anopheles mosquitoes."
+  classification: "Vector-borne parasitic acute febrile illness (uncomplicated vs severe malaria)"
+  icd10_code: "B50.9 (P. falciparum) / B51.9 (P. vivax) / B54 (unspecified)"
+  clinical_context: "Indian outpatient and emergency adult acute undifferentiated fever"
+  adult_population_applicability: "Yes (co-endemic P. vivax and P. falciparum across India)"
+
+clinical_presentation:
+  common_symptoms:
+    - "Fever with chills and rigors"
+    - "Sweating following febrile paroxysms"
+    - "Headache, myalgia, malaise"
+    - "Nausea, vomiting"
+  important_clinical_signs:
+    - "Splenomegaly"
+    - "Pallor / anemia"
+    - "Jaundice (hyperbilirubinemia)"
+  fever_pattern_and_duration: "Acute fever; classical tertian/quartan periodicity is often absent early in infection or in P. falciparum."
+  disease_progression: "Can progress rapidly (especially P. falciparum) to severe malaria with cerebral involvement, AKI, severe anemia, or shock."
+  risk_factors:
+    - "Residence or travel in forested, tribal, rural, or coastal endemic belts of India"
+    - "Monsoon/post-monsoon mosquito exposure; lack of vector protection"
+  exposures: "Anopheles mosquito bites (dusk to dawn), endemic regions (Odisha, Chhattisgarh, Jharkhand, NE states, urban/coastal pockets)"
+  india_epidemiology: "17.1% of adult hospitalized AFI in South India cohort (Chrispal 2010); both P. falciparum and P. vivax are clinically important."
+
+laboratory_investigations:
+  - test_name: "Malaria RDT (pfHRP2)"
+    purpose: "Rapid detection of P. falciparum histidine-rich protein 2"
+    expected_findings: "Positive in acute P. falciparum parasitemia"
+    sensitivity: 0.963
+    specificity: 0.861
+    timing_and_stage: "At presentation; repeat or pair with smear if negative and clinical suspicion persists"
+    unit: "qualitative"
+    loinc_code: null
+    limitations: "HRP2 persists 2-4+ weeks post-treatment causing false positives (Abba 2011); pfhrp2 gene deletions can cause false negatives (Li 2017)."
+    source_id: SRC-LI-2017
+  - test_name: "Malaria RDT (pLDH / Pf-Pv Combo)"
+    purpose: "Rapid detection of P. falciparum and P. vivax parasite lactate dehydrogenase"
+    expected_findings: "Positive in active parasitemia; clears rapidly after parasite clearance"
+    sensitivity: 0.826
+    specificity: 0.959
+    timing_and_stage: "At presentation; CareStart Pf/Pv Combo for P. vivax: sens 99%, spec 99% (Agarwal 2020)"
+    unit: "qualitative"
+    loinc_code: null
+    limitations: "pLDH sensitivity lower at very low parasite densities compared with HRP2."
+    source_id: SRC-AGARWAL-2020
+  - test_name: "Thick and thin peripheral blood smear microscopy"
+    purpose: "Reference diagnostic confirmation, species identification, and parasite density quantification"
+    expected_findings: "Asexual Plasmodium parasites on Giemsa-stained smear"
+    sensitivity: null
+    specificity: null
+    timing_and_stage: "STAT at presentation; repeat every 12-24h x 3 if initial smear negative and suspicion high"
+    unit: "parasites/uL or % parasitized RBCs"
+    loinc_code: null
+    limitations: "Operator-dependent; detection limit ~50-100 parasites/uL in routine settings."
+    source_id: SRC-WHO-MAL-2023
+
+supporting_and_opposing_evidence:
+  - finding: "Positive peripheral smear or pLDH/Combo RDT"
+    direction: supports
+    evidence_strength: high
+    context: "Confirms active malaria infection (species + density needed from smear)"
+    source_id: SRC-AGARWAL-2020
+  - finding: "Isolated HRP2 RDT positive within 4 weeks of prior treated malaria"
+    direction: inconclusive
+    evidence_strength: high
+    context: "May represent persistent antigenemia rather than active infection; confirm with microscopy"
+    source_id: SRC-ABBA-2011
+  - finding: "Normal WBC, moderate-severe thrombocytopenia, splenomegaly, hyperbilirubinemia"
+    direction: supports_association
+    evidence_strength: moderate
+    context: "Association in South Indian adult AFI (Chrispal 2010); overlaps with dengue and leptospirosis"
+    source_id: SRC-CHRISPAL-2010
+
+emergency_warning_signs:
+  danger_signs:
+    - "Impaired consciousness (GCS < 11), seizures, prostration"
+    - "Deep/acidotic breathing, pulmonary edema, SpO2 < 92%"
+    - "Shock, spontaneous bleeding, hemoglobinuria"
+    - "Severe anemia (Hb < 7 g/dL adult), hypoglycemia (< 40 mg/dL), Cr > 3 mg/dL, bilirubin > 3 mg/dL"
+  escalation_criteria: "ANY WHO severe feature immediately activates mnm-severe-malaria pathway and urgent IV artesunate."
+  clinician_notification_required: true
+
+diagnostic_uncertainty:
+  overlapping_conditions: [Dengue, Scrub typhus, Leptospirosis, Typhoid, Sepsis]
+  evidence_limitations: "Symptom-level LRs (rigors, splenomegaly) in Indian adult AUF not yet pooled (stored null)."
+  unknown_or_pending: "Regional Indian pfhrp2 deletion prevalence and P. vivax vs P. falciparum prior split."

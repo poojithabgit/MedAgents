@@ -1,0 +1,851 @@
+# Verified Published Diagnostic Accuracy & Likelihood Ratio Entries
+# Schema: schemas/likelihood-ratio.schema.json
+# Review Status: SOURCE_VERIFIED / NEEDS_CLINICAL_REVIEW (0 clinically approved)
+# IMPORTANT: Every numeric value below comes directly from a verified published study/systematic review.
+# Missing/unreported values are explicitly null. Never invented or estimated.
+
+- id: lr-0001
+  disease:
+    system: SNOMED-CT
+    code: "38362002"
+    display: "Dengue"
+  finding:
+    system: LOCAL
+    code: "LAB-DENGUE-NS1"
+    display: "Dengue NS1 antigen test (overall Asian meta-analysis)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.66
+  specificity: 0.979
+  valid_illness_days:
+    from: 1
+    to: 6
+  population: "Asian patients with suspected dengue (18 studies, 3,342 cases, 1,904 controls)"
+  source:
+    type: systematic_review
+    citation: "Zhang H, Li W, Wang J, et al. BMC Infect Dis. 2015; PMID:26293345"
+    doi: "10.1186/s12879-015-1000-0"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-ZHANG-2015; 95% CI sensitivity 64.5-67.5%, specificity 97.3-100%. Platelia primary infection sensitivity 95.1%. LR+/LR- not directly pooled in abstract (stored null). Review status: SOURCE_VERIFIED, awaiting clinical sign-off."
+
+- id: lr-0002
+  disease:
+    system: SNOMED-CT
+    code: "61462000"
+    display: "Malaria (Plasmodium falciparum)"
+  finding:
+    system: LOCAL
+    code: "LAB-MALARIA-HRP2-RDT"
+    display: "Plasmodium falciparum HRP2 rapid diagnostic test"
+  finding_group: "malaria_rdt"
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.963
+  specificity: 0.861
+  valid_illness_days: null
+  population: "Endemic febrile patients evaluated for P. falciparum (14 studies)"
+  source:
+    type: systematic_review
+    citation: "Li B, Sun Z, Li X, et al. Arch Med Sci. 2017;13(3):e-pub; PMID:28507567"
+    doi: "10.5114/aoms.2017.67279"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-LI-2017; 95% CI sens 95.8-96.7%, spec 85.3-86.8%. Lower specificity due to HRP2 persistence post-treatment (Abba 2011). LR+/LR- not reported in abstract (null)."
+
+- id: lr-0003
+  disease:
+    system: SNOMED-CT
+    code: "61462000"
+    display: "Malaria (Plasmodium falciparum)"
+  finding:
+    system: LOCAL
+    code: "LAB-MALARIA-PLDH-RDT"
+    display: "Plasmodium falciparum pLDH rapid diagnostic test"
+  finding_group: "malaria_rdt"
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.826
+  specificity: 0.959
+  valid_illness_days: null
+  population: "Endemic febrile patients evaluated for P. falciparum (14 studies)"
+  source:
+    type: systematic_review
+    citation: "Li B, Sun Z, Li X, et al. Arch Med Sci. 2017; PMID:28507567"
+    doi: "10.5114/aoms.2017.67279"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-LI-2017; 95% CI sens 81.7-83.5%, spec 95.4-96.3%. Higher specificity than HRP2."
+
+- id: lr-0004
+  disease:
+    system: LOCAL
+    code: "COND-MALARIA-VIVAX"
+    display: "Malaria (Plasmodium vivax)"
+  finding:
+    system: LOCAL
+    code: "LAB-MALARIA-PV-CARESTART"
+    display: "CareStart Malaria Pf/Pv Combo RDT (P. vivax vs microscopy)"
+  finding_group: "malaria_rdt"
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.99
+  specificity: 0.99
+  valid_illness_days: null
+  population: "Endemic ambulatory patients with suspected malaria (4 studies, 251 cases, 2,147 non-cases; includes India)"
+  source:
+    type: systematic_review
+    citation: "Agarwal R, Choi L, Johnson S, Takwoingi Y. Cochrane Database Syst Rev. 2020;CD013218.pub2"
+    doi: "10.1002/14651858.cd013218.pub2"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-AGARWAL-2020; 95% CI sens 94-100%, spec 99-100%. Falcivax pooled sens 77% (53-91%), spec 99% (98-100%)."
+
+- id: lr-0005
+  disease:
+    system: SNOMED-CT
+    code: "4834000"
+    display: "Typhoid fever (enteric fever)"
+  finding:
+    system: LOCAL
+    code: "LAB-TYPHOID-TYPHIDOT"
+    display: "Typhidot RDT (all forms, vs culture/PCR)"
+  finding_group: "typhoid_rdt"
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.84
+  specificity: 0.79
+  valid_illness_days: null
+  population: "Endemic febrile patients evaluated for enteric fever (22 studies across Asia and sub-Saharan Africa)"
+  source:
+    type: systematic_review
+    citation: "Wijedoru L, Mallett S, Parry CM. Cochrane Database Syst Rev. 2017;CD008892.pub2"
+    doi: "10.1002/14651858.cd008892.pub2"
+  quality: low
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-WIJEDORU-2017; 95% CI sens 73-91%, spec 70-87% (13 studies reporting/without indeterminates: sens 78%, spec 77%). Overall GRADE certainty: low."
+
+- id: lr-0006
+  disease:
+    system: SNOMED-CT
+    code: "4834000"
+    display: "Typhoid fever (enteric fever)"
+  finding:
+    system: LOCAL
+    code: "LAB-TYPHOID-TUBEX"
+    display: "TUBEX RDT (vs culture/PCR)"
+  finding_group: "typhoid_rdt"
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.78
+  specificity: 0.87
+  valid_illness_days: null
+  population: "Endemic febrile patients evaluated for enteric fever (14 studies)"
+  source:
+    type: systematic_review
+    citation: "Wijedoru L, Mallett S, Parry CM. Cochrane Database Syst Rev. 2017;CD008892.pub2"
+    doi: "10.1002/14651858.cd008892.pub2"
+  quality: low
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-WIJEDORU-2017; 95% CI sens 71-85%, spec 82-91%."
+
+- id: lr-0007
+  disease:
+    system: SNOMED-CT
+    code: "77386006"
+    display: "Leptospirosis"
+  finding:
+    system: LOCAL
+    code: "LAB-LEPTO-ELISA"
+    display: "Leptospira ELISA (predominantly IgM ELISA)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.779
+  specificity: 0.913
+  valid_illness_days: null
+  population: "Patients with suspected human leptospirosis (systematic review/meta-analysis)"
+  source:
+    type: systematic_review
+    citation: "Signorini ML, Lottersberger J, Tarabla HD, Vanasco NB. Epidemiol Infect. 2013"
+    doi: "10.1017/S0950268812001951"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-SIGNORINI-2013; 95% CI sens 77.0-78.9%, spec 90.8-91.7%, AUC 0.964. Negative acute ELISA does not rule out early leptospirosis."
+
+- id: lr-0008
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: SNOMED-CT
+    code: "49650001"
+    display: "Dysuria (finding)"
+  finding_group: "uti_lower_symptoms"
+  is_group_combined: false
+  lr_positive: 1.5
+  lr_negative: 0.5
+  sensitivity: null
+  specificity: null
+  valid_illness_days: null
+  population: "Adult women presenting with urinary symptoms (9 studies)"
+  source:
+    type: rational_clinical_exam
+    citation: "Bent S, Nallamothu BK, Simel DL, Fihn SD, Saint S. JAMA. 2002;287(20):2701-2710"
+    doi: "10.1001/jama.287.20.2701"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-BENT-2002; LR+ 1.5 (95% CI 1.2-2.0), LR- 0.5 (95% CI 0.3-0.7). Note: studied in women; applicability to men/complicated fever requires clinical review."
+
+- id: lr-0009
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: SNOMED-CT
+    code: "162116003"
+    display: "Micturition frequency (finding)"
+  finding_group: "uti_lower_symptoms"
+  is_group_combined: false
+  lr_positive: 1.8
+  lr_negative: null
+  sensitivity: null
+  specificity: null
+  valid_illness_days: null
+  population: "Adult women presenting with urinary symptoms (9 studies)"
+  source:
+    type: rational_clinical_exam
+    citation: "Bent S, et al. JAMA. 2002;287(20):2701-2710"
+    doi: "10.1001/jama.287.20.2701"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-BENT-2002; LR+ 1.8 (95% CI 1.1-3.0). Summary LR- not statistically significant / not pooled in abstract (stored null)."
+
+- id: lr-0010
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: SNOMED-CT
+    code: "34436003"
+    display: "Blood in urine (hematuria)"
+  finding_group: "uti_lower_symptoms"
+  is_group_combined: false
+  lr_positive: 2.0
+  lr_negative: null
+  sensitivity: null
+  specificity: null
+  valid_illness_days: null
+  population: "Adult women presenting with urinary symptoms (9 studies)"
+  source:
+    type: rational_clinical_exam
+    citation: "Bent S, et al. JAMA. 2002;287(20):2701-2710"
+    doi: "10.1001/jama.287.20.2701"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-BENT-2002; LR+ 2.0 (95% CI 1.3-2.9)."
+
+- id: lr-0011
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: SNOMED-CT
+    code: "279039007"
+    display: "Low back pain / Back pain"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: 1.6
+  lr_negative: 0.8
+  sensitivity: null
+  specificity: null
+  valid_illness_days: null
+  population: "Adult women presenting with urinary symptoms (9 studies)"
+  source:
+    type: rational_clinical_exam
+    citation: "Bent S, et al. JAMA. 2002;287(20):2701-2710"
+    doi: "10.1001/jama.287.20.2701"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-BENT-2002; LR+ 1.6 (95% CI 1.2-2.1), LR- 0.8 (95% CI 0.7-0.9)."
+
+- id: lr-0012
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: LOCAL
+    code: "SIGN-CVA-TENDERNESS"
+    display: "Costovertebral angle (CVA) tenderness"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: 1.7
+  lr_negative: null
+  sensitivity: null
+  specificity: null
+  valid_illness_days: null
+  population: "Adult women presenting with urinary symptoms (9 studies)"
+  source:
+    type: rational_clinical_exam
+    citation: "Bent S, et al. JAMA. 2002;287(20):2701-2710"
+    doi: "10.1001/jama.287.20.2701"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-BENT-2002; LR+ 1.7 (95% CI 1.1-2.5). Important upper UTI / pyelonephritis sign."
+
+- id: lr-0013
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: LOCAL
+    code: "SYM-UTI-COMBO-NO-VAG"
+    display: "Dysuria + urinary frequency WITHOUT vaginal discharge or irritation"
+  finding_group: "uti_lower_symptoms"
+  is_group_combined: true
+  lr_positive: 24.6
+  lr_negative: null
+  sensitivity: null
+  specificity: null
+  valid_illness_days: null
+  population: "Adult women presenting with urinary symptoms (1 included study in Bent 2002)"
+  source:
+    type: rational_clinical_exam
+    citation: "Bent S, et al. JAMA. 2002;287(20):2701-2710"
+    doi: "10.1001/jama.287.20.2701"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-BENT-2002; combined group LR+ 24.6 from 1 study (replaces individual dysuria/frequency LRs when group fires)."
+
+- id: lr-0014
+  disease:
+    system: SNOMED-CT
+    code: "385093006"
+    display: "Community-acquired pneumonia"
+  finding:
+    system: LOCAL
+    code: "GESTALT-CAP-ADULT"
+    display: "Overall outpatient clinical impression (clinical gestalt) for CAP"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: 7.7
+  lr_negative: 0.54
+  sensitivity: null
+  specificity: null
+  valid_illness_days: null
+  population: "Adult outpatients with suspected respiratory infection (16 studies)"
+  source:
+    type: systematic_review
+    citation: "Ebell MH, et al. Br J Gen Pract. 2019; PMID:31208974"
+    doi: null
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-EBELL-2019; LR+ 7.7 (95% CI 4.8-11.5), LR- 0.54 (95% CI 0.42-0.65), C-statistic 0.80. Reference standard: CXR."
+
+- id: lr-0015
+  disease:
+    system: SNOMED-CT
+    code: "56717001"
+    display: "Tuberculosis (pulmonary)"
+  finding:
+    system: LOCAL
+    code: "LAB-TB-XPERT-ULTRA"
+    display: "Xpert MTB/RIF Ultra assay (sputum vs culture)"
+  finding_group: "tb_naat"
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.909
+  specificity: 0.956
+  valid_illness_days: null
+  population: "Adults with presumptive pulmonary tuberculosis"
+  source:
+    type: systematic_review
+    citation: "Zifodya JS, et al. Cochrane Database Syst Rev. 2021;CD009593.pub5"
+    doi: "10.1002/14651858.CD009593.pub5"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-ZIFODYA-2021; pooled sensitivity 90.9%, specificity 95.6% (Xpert MTB/RIF: sens 84.7%, spec 98.4%). Specificity lower with prior TB history."
+
+- id: lr-0016
+  disease:
+    system: SNOMED-CT
+    code: "56717001"
+    display: "Tuberculosis (pulmonary)"
+  finding:
+    system: LOCAL
+    code: "LAB-TB-SMEAR-MICROSCOPY"
+    display: "Sputum smear microscopy (vs culture)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.647
+  specificity: 0.999
+  valid_illness_days: null
+  population: "Adults/adolescents with presumptive pulmonary TB (3 studies, n=2,516)"
+  source:
+    type: systematic_review
+    citation: "Horne DJ, Zifodya JS, et al. Cochrane Database Syst Rev. 2026;CD016396; PMID:42852683"
+    doi: "10.1002/14651858.cd016396"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-HORNE-2026; smear microscopy sensitivity 64.7% vs Xpert Ultra 93.1% / NPOC-NAAT 86.7% in direct comparison."
+
+- id: lr-0017
+  disease:
+    system: SNOMED-CT
+    code: "91302008"
+    display: "Sepsis (mortality / severe risk screening)"
+  finding:
+    system: LOCAL
+    code: "SCORE-QSOFA-GE2"
+    display: "qSOFA score >= 2 (for mortality in suspected infection)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.608
+  specificity: 0.720
+  valid_illness_days: null
+  population: "Adult patients with suspected infection in ICU, ED, and wards (38 studies, n=385,333)"
+  source:
+    type: systematic_review
+    citation: "Fernando SM, et al. Ann Intern Med. 2018; PMID:29404582"
+    doi: "10.7326/M17-2820"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-FERNANDO-2018; non-ICU sens 51.2% (43.6-58.7%), spec 79.6% (73.3-84.7%). SSC 2021 recommends against qSOFA as standalone screening tool due to low sensitivity."
+
+- id: lr-0018
+  disease:
+    system: SNOMED-CT
+    code: "91302008"
+    display: "Sepsis (mortality / severe risk screening)"
+  finding:
+    system: LOCAL
+    code: "SCORE-SIRS-GE2"
+    display: "SIRS criteria >= 2 (for suspected infection screening)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.881
+  specificity: 0.258
+  valid_illness_days: null
+  population: "Adult patients with suspected infection in ICU, ED, and wards (38 studies, n=385,333)"
+  source:
+    type: systematic_review
+    citation: "Fernando SM, et al. Ann Intern Med. 2018; PMID:29404582"
+    doi: "10.7326/M17-2820"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-FERNANDO-2018; 95% CI sens 82.3-92.1%, spec 17.1-36.9%. High sensitivity for screening, very low specificity."
+
+- id: lr-0019
+  disease:
+    system: SNOMED-CT
+    code: "7180009"
+    display: "Acute meningitis"
+  finding:
+    system: LOCAL
+    code: "SIGN-JOLT-ACCENTUATION"
+    display: "Jolt accentuation of headache (in patients with fever and headache)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: 2.2
+  lr_negative: null
+  sensitivity: 1.0
+  specificity: 0.54
+  valid_illness_days: null
+  population: "Adults with fever and headache evaluated for meningitis (Attia 1999 pooled review)"
+  source:
+    type: rational_clinical_exam
+    citation: "Attia J, Hatala R, Cook DJ, Wong JG. JAMA. 1999;282(2):175-181; PMID:10411200"
+    doi: "10.1001/jama.282.2.175"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-ATTIA-1999; paper reports LR- = 0 (stored null due to schema exclusiveMinimum: 0). IMPORTANT CAVEAT: Subsequent ED studies found lower sensitivity (~40-70%), so negative jolt accentuation MUST NOT rule out meningitis alone."
+
+- id: lr-0020
+  disease:
+    system: SNOMED-CT
+    code: "385093006"
+    display: "Community-acquired pneumonia"
+  finding:
+    system: LOCAL
+    code: "SIGN-NORMAL-VITAL-SIGNS"
+    display: "Normal vital signs (temperature, respiratory rate, heart rate all normal)"
+  finding_group: "cap_ruleout_vitals"
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: 0.24
+  sensitivity: 0.89
+  specificity: null
+  valid_illness_days: null
+  population: "Outpatient adults & adolescents with acute respiratory infection (4 prospective studies vs CXR)"
+  source:
+    type: systematic_review
+    citation: "Marchello CS, Ebell MH, Dale AP, Harvill ET, et al. J Am Board Fam Med. 2019;32(2):219-229; PMID:30850460"
+    doi: "10.3122/jabfm.2019.02.180219"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-MARCHELLO-2019; summary LR- 0.24 (95% CI 0.17-0.34), sensitivity 0.89 (95% CI 0.79-0.94) for abnormal vital signs predicting CXR CAP. Specificity/LR+ not pooled in abstract (stored null). Non-Indian outpatient cohorts."
+
+- id: lr-0021
+  disease:
+    system: SNOMED-CT
+    code: "385093006"
+    display: "Community-acquired pneumonia"
+  finding:
+    system: LOCAL
+    code: "SIGN-NORMAL-VITALS-AND-LUNG-EXAM"
+    display: "Normal vital signs combined with normal pulmonary examination"
+  finding_group: "cap_ruleout_vitals"
+  is_group_combined: true
+  lr_positive: null
+  lr_negative: 0.10
+  sensitivity: null
+  specificity: null
+  valid_illness_days: null
+  population: "Outpatient adults & adolescents with acute respiratory infection (3 prospective studies vs CXR)"
+  source:
+    type: systematic_review
+    citation: "Marchello CS, et al. J Am Board Fam Med. 2019; PMID:30850460"
+    doi: "10.3122/jabfm.2019.02.180219"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-MARCHELLO-2019; combined group LR- 0.10 (95% CI 0.07-0.13), AUROC 0.92. Non-Indian outpatient cohorts."
+
+- id: lr-0022
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: LOCAL
+    code: "LAB-URINE-DIPSTICK-LE1-OR-NIT"
+    display: "Urine dipstick positive (nitrite+ and/or leukocyte esterase >= 1+)"
+  finding_group: "uti_dipstick"
+  is_group_combined: false
+  lr_positive: 2.3
+  lr_negative: null
+  sensitivity: 0.936
+  specificity: 0.586
+  valid_illness_days: null
+  population: "Older adults >=60y with clinically suspected UTI (368 episodes, 199 participants; mean age 73.8y)"
+  source:
+    type: study
+    citation: "Baart AM, Oosterkamp CI, et al. BMC Geriatr. 2026; PMID:42237236"
+    doi: "10.1186/s12877-026-07741-y"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-BAART-2026; sens 93.6% (90.1-95.9%), spec 58.6% (45.4-70.6%), LR+ 2.3 (1.76-3.06). Older adult European cohort; high asymptomatic bacteriuria rate."
+
+- id: lr-0023
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: LOCAL
+    code: "LAB-URINE-DIPSTICK-HIGH-THRESHOLD"
+    display: "Urine dipstick >=2+ threshold (LE >= 2+ or nitrite+ with LE >= 1+)"
+  finding_group: "uti_dipstick"
+  is_group_combined: true
+  lr_positive: 3.4
+  lr_negative: null
+  sensitivity: 0.822
+  specificity: 0.757
+  valid_illness_days: null
+  population: "Older adults >=60y with clinically suspected UTI (368 episodes, 199 participants)"
+  source:
+    type: study
+    citation: "Baart AM, Oosterkamp CI, et al. BMC Geriatr. 2026; PMID:42237236"
+    doi: "10.1186/s12877-026-07741-y"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-BAART-2026; sens 82.2% (77.0-86.4%), spec 75.7% (61.6-85.8%), LR+ 3.4 (2.0-6.1)."
+
+- id: lr-0024
+  disease:
+    system: SNOMED-CT
+    code: "68566005"
+    display: "Urinary tract infection"
+  finding:
+    system: LOCAL
+    code: "LAB-URINALYSIS-PATHOLOGICAL"
+    display: "Pathological urinalysis (positive leukocyte esterase or nitrite vs single-uropathogen culture)"
+  finding_group: "uti_dipstick"
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.928
+  specificity: 0.515
+  valid_illness_days: null
+  population: "Adult tertiary hospital urine culture episodes (3,969 episodes: 925 single-uropathogen, 3,044 negative)"
+  source:
+    type: study
+    citation: "Cohen R, Lipman-Arens S, et al. Antimicrob Steward Healthc Epidemiol. 2026; PMID:43031938"
+    doi: "10.1017/ash.2026.10906"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-COHEN-2026; sens 92.8% (91.1-94.4%), spec 51.5% (49.7-53.2%), NPV 95.9% (94.9-96.9%)."
+
+- id: lr-0025
+  disease:
+    system: SNOMED-CT
+    code: "91302008"
+    display: "Sepsis (ED 28/30-day mortality risk)"
+  finding:
+    system: LOCAL
+    code: "SCORE-ED-QSOFA-GE2"
+    display: "qSOFA >= 2 specifically in ED sepsis cohorts"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.41
+  specificity: 0.88
+  valid_illness_days: null
+  population: "Adult ED patients with sepsis (overview of 21 systematic reviews / 343 primary studies)"
+  source:
+    type: systematic_review
+    citation: "Pospisil M, Friessova T, et al. West J Emerg Med. 2026; PMID:42900932"
+    doi: "10.5811/westjem.62022"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-POSPISIL-2026; ED qSOFA 28/30d mortality sens 0.41 (95% CI 0.24-0.62), spec 0.88 (95% CI 0.81-0.92). Confirms low rule-out sensitivity."
+
+- id: lr-0026
+  disease:
+    system: SNOMED-CT
+    code: "91302008"
+    display: "Sepsis (in-hospital mortality risk)"
+  finding:
+    system: LOCAL
+    code: "SCORE-SOFA-HOSPITAL"
+    display: "SOFA score for in-hospital mortality in ED/acute care"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.89
+  specificity: 0.69
+  valid_illness_days: null
+  population: "Adult ED & acute-care patients with suspected sepsis (overview of systematic reviews)"
+  source:
+    type: systematic_review
+    citation: "Pospisil M, Friessova T, et al. West J Emerg Med. 2026; PMID:42900932"
+    doi: "10.5811/westjem.62022"
+  quality: high
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-POSPISIL-2026; sens 0.89 (95% CI 0.88-0.90), spec 0.69 (95% CI 0.68-0.69)."
+
+- id: lr-0027
+  disease:
+    system: SNOMED-CT
+    code: "77386006"
+    display: "Leptospirosis"
+  finding:
+    system: LOCAL
+    code: "SCORE-LEPTO-CONJ-ICT-AKI-GE2"
+    display: "Clinical score >= 2 of (conjunctival suffusion, icterus, acute kidney injury) in AUF 5-15d"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.688
+  specificity: 0.824
+  valid_illness_days:
+    from: 5
+    to: 15
+  population: "190 adults with undifferentiated febrile illness (5-15 days; 48 IgM-ELISA positive leptospirosis)"
+  source:
+    type: study
+    citation: "Gupta N, Kumar TP, Van Den Broucke S, Vlieghe E, Bottieau E. Trans R Soc Trop Med Hyg. 2026; PMID:42052756"
+    doi: "10.1093/trstmh/trag046"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-GUPTA-LEPTO-2026; AUC 0.801, sens 68.8%, spec 82.4% vs IgM ELISA (lacks MAT/PCR confirmation; requires external validation)."
+
+- id: lr-0028
+  disease:
+    system: SNOMED-CT
+    code: "77386006"
+    display: "Leptospirosis"
+  finding:
+    system: LOCAL
+    code: "LAB-LEPTO-COMMERCIAL-RDT"
+    display: "Commercial leptospirosis rapid test kit (vs MAT/qPCR)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.427
+  specificity: 0.827
+  valid_illness_days: null
+  population: "127 suspected leptospirosis patients across 3 hospitals in the Philippines (75 MAT-confirmed)"
+  source:
+    type: study
+    citation: "Clemente B, Ghoraishizadeh P, et al. Infect Dis Poverty. 2026; PMID:41566385"
+    doi: "10.1186/s40249-026-01413-0"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-CLEMENTE-2026; sens 42.7%, spec 82.7%. Note Kirabo 2026 Uganda found even lower Leptocheck-WB sensitivity (1.1%-2.2%) due to serogroup mismatch."
+
+- id: lr-0029
+  disease:
+    system: SNOMED-CT
+    code: "77970007"
+    display: "Scrub typhus"
+  finding:
+    system: LOCAL
+    code: "LAB-SCRUB-INBIOS-IGM-RDT"
+    display: "InBios Scrub Typhus Detect IgM Rapid Test (prospective vs InBios IgM ELISA)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.964
+  specificity: 0.946
+  valid_illness_days: null
+  population: "Indian acute fever patients in Southwest (Manipal) & East India (prospective evaluation)"
+  source:
+    type: study
+    citation: "Punekar M, Jayaram A, Varamballi P, Oliver D, et al. J Vector Borne Dis. 2024; PMID:38842531"
+    doi: "10.4103/JVBD.jvbd_73_22"
+  quality: moderate
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-PUNEKAR-2024; prospective sens 96.4%, spec 94.6% (archived samples sens 53.92%, spec 100%). CAUTION: kit-to-kit variance is high in India (Joseph 2025 Delhi ICT sens 22.2% vs Dehankar 2026 Central India SD Bioline sens 98%)."
+
+- id: lr-0030
+  disease:
+    system: SNOMED-CT
+    code: "38362002"
+    display: "Dengue"
+  finding:
+    system: LOCAL
+    code: "LAB-DENGUE-NS1-ELISA-RTPCR"
+    display: "Dengue NS1 colorimetric ELISA (vs RT-PCR reference)"
+  finding_group: null
+  is_group_combined: false
+  lr_positive: null
+  lr_negative: null
+  sensitivity: 0.8974
+  specificity: 0.8181
+  valid_illness_days:
+    from: 0
+    to: 4
+  population: "50 suspected acute dengue patients (39 RT-PCR confirmed, days 0-4)"
+  source:
+    type: study
+    citation: "Masood F, Nigar A, Tumrani R, et al. Cureus. 2026; PMID:42317899"
+    doi: "10.7759/cureus.109055"
+  quality: low
+  reviewed_by:
+    - "PENDING_CLINICAL_LEAD_REVIEW"
+    - "PENDING_SECOND_CLINICIAN_REVIEW"
+  version: "kb-0.1"
+  notes: "SRC-MASOOD-2026; small sample size (n=50), non-Indian study; CLIA sens 94.87%, spec 90.90%. Supplements Zhang 2015 Asian meta-analysis (lr-0001)."
